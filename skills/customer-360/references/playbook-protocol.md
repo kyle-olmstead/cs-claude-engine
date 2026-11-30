@@ -29,6 +29,8 @@ Apply the `<guardrails>`. In particular:
 
 Produce one PlaybookAction object per prompt, conforming to `${CLAUDE_PLUGIN_ROOT}/src/schemas/playbook_action.json`. Write it to `cs-engine/accounts/<account_id>/<playbook_id>.<prompt_short_name>.action.json` wrapped as `{"provenance": {...}, "action": {...}}` where provenance records `prompt_id`, `prompt_version` (from the header), `model` (the current model), `emitted_at`, `trigger_reason`, and `dry_run: true`.
 
+**Humanize before validating.** Read `${CLAUDE_PLUGIN_ROOT}/skills/humanizer/SKILL.md` and run its full process, in embedded mode, on every piece of prose in the action that a person will read: `diagnosis.summary`, each action's `title` and `description`, each communication's `subject` and `body_markdown`, talk tracks, narratives, nudge copy and `notes_for_csm`. The limits are in "The last step: the humanizer pass" in `${CLAUDE_PLUGIN_ROOT}/skills/customer-360/references/writing-standard.md`: no fact, number, date, name or customer quote changes, nothing is added, and word limits hold. Do this before validation so the validated text is the final text.
+
 Validate:
 
 ```bash
@@ -37,7 +39,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/src/validate.py action cs-engine/accounts/<account
 
 The validator checks the schema; resolves every `evidence[].source_path` against the document **and compares the claimed value to the document's value** (a real path with a wrong number is a hallucination and fails); checks every communication recipient is a current stakeholder (not departed); and applies the policy floors (every communication and every forecast/commercial write is forced to `requires_human_approval: true`, and confidence below 0.55 lowers the priority to P3), recording each change in `data_quality_flags`. Fix what it reports and re-validate. Without Python, check these by hand and say explicitly that validation was manual.
 
-Write each communication as `cs-engine/accounts/<account_id>/<playbook_id>.<prompt_short_name>.comm_<n>.md` (the prompt short name keeps a chained playbook's two prompts from overwriting each other's drafts) with YAML front-matter (`to`, `cc`, `channel`, `subject`, `tone`, `send_after_days`, `approval_status: pending`) and the body. Communications are drafts. They are never sent by the engine.
+Write each communication as `cs-engine/accounts/<account_id>/<playbook_id>.<prompt_short_name>.comm_<n>.md` (the prompt short name keeps a chained playbook's two prompts from overwriting each other's drafts) with YAML front-matter (`to`, `cc`, `channel`, `subject`, `tone`, `send_after_days`, `approval_status: pending`) and the body, which is the humanized `body_markdown` from the action, word for word. Communications are drafts. They are never sent by the engine.
 
 ## 4. Deliver
 
@@ -53,6 +55,8 @@ Write the reply for a CEO who has never heard of this account, following `${CLAU
 8. **What I need from you**: the approvals and decisions.
 9. **How sure we are**: the confidence in words, and the question to ask first if the prompt gave one.
 10. **Details for the CSM**: playbook id, priority, driver code, confidence as a number, the three strongest `evidence[]` entries as `path = value`, `data_quality_flags`, `notes_for_csm`, and the files written.
+
+Every plan document a skill renders from the action (renewal plan, unblock plan, expansion brief, feature audit, escalation brief, business review narrative and script) and the reply itself get the humanizer pass from the writing standard before they are saved or shown. Plans and customer drafts are the texts where the pass is never skipped.
 
 Then offer the writes, one `AskUserQuestion` with multi-select, each option in plain words with the technical detail in parentheses:
 - each `crm_write` action (e.g., "Flag Contoso as high-risk in ~~crm (sets `cse_risk_tier = red_champion`)")

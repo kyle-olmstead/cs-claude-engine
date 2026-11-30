@@ -118,7 +118,7 @@ Write for a CEO who has never heard of this account
 7. **Details for the CSM**: segment, the component table with weights and contributions, the
    evidence paths for item 4, and `data_quality_flags`.
 
-Save the document; the playbook skills read it rather than re-pulling. Refresh it when it is
+Run the standard's humanizer pass on the report before replying. Save the document; the playbook skills read it rather than re-pulling. Refresh it when it is
 older than one day or when the user says something changed.
 
 ## Rules

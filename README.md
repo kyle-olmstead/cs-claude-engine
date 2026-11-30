@@ -228,7 +228,7 @@ The same engine can run as a scheduled job against your data warehouse (every ac
 
 ```
 cs-claude-engine/
-├── skills/        10 plugin skills: what runs when you talk to it
+├── skills/        11 plugin skills: what runs when you talk to it, plus the humanizer pass every piece of writing goes through
 ├── prompts/       8 versioned prompts: how the engine reasons (guardrails built in)
 ├── src/           Python: health score, retention math, orchestrator, validator, CRM/enrichment/transcript tools
 ├── src/schemas/   The two contracts: customer_360.json (input) and playbook_action.json (output)
@@ -276,6 +276,8 @@ Every technical document opens with a plain-English summary so you can stop read
 
 **Will it ever email my customers?** No. There is no send path. It writes drafts for you.
 
+**Will the drafts sound like AI wrote them?** They are edited so they don't. Everything the engine writes goes through the bundled [humanizer](skills/humanizer/SKILL.md) skill, which removes the usual AI writing habits (empty contrasts, dramatic one-liners, lists of three, em dashes, sales words) and changes no fact. Plans and customer emails get the full pass every time. You still read and edit each draft before it goes anywhere.
+
 **Is the health score accurate?** It's a well-reasoned default. Validate it against your own churn after one quarter (§6); that's true of every health score ever built.
 
 **What does it cost?** The software is free (Apache 2.0). You need a paid Claude plan.
@@ -285,3 +287,5 @@ Every technical document opens with a plain-English summary so you can stop read
 ## License
 
 Apache 2.0: use it, change it, ship it. Improvements to the prompts and playbooks are the most valuable pull requests.
+
+The bundled humanizer skill (`skills/humanizer/`) is [blader/humanizer](https://github.com/blader/humanizer) v3.1.0 by Siqi Chen, included unchanged under the MIT license in [`skills/humanizer/LICENSE`](skills/humanizer/LICENSE).

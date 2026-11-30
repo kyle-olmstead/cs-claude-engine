@@ -53,6 +53,7 @@ Run the functions with Python when available (write the input JSON and a five-li
 
 ## Rules
 
+- Write the report per `${CLAUDE_PLUGIN_ROOT}/skills/customer-360/references/writing-standard.md`, including its humanizer pass. The pass never touches a number, a formula or a cohort rule.
 - Never annualize a monthly NRR with `^12`.
 - GRR is capped at 100% by construction; if the data produces more, the cohort rule was broken: recompute.
 - Do not invent cost, margin, or CAC inputs; ask once and remember the answer in the stack profile for this user.
