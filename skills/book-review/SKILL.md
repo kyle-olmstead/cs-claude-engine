@@ -62,7 +62,7 @@ Write `cs-engine/runs/<today>/digest.md` and reply with it. Write it for a CEO w
 5. **The whole book**: the numbers from step 3 in one or two sentences.
 6. **What I could not see**: missing connections, and how many accounts are scored with less information because of it.
 
-Keep codes out of the lines; the playbook skill name goes in the details only when the user runs it.
+Run the standard's humanizer pass on the digest before writing the file or replying. Keep codes out of the lines; the playbook skill name goes in the details only when the user runs it.
 
 Then one `AskUserQuestion` (multi-select): which flagged accounts to run the full playbook on now. Run only the selected ones, each through its skill. If the stack profile records pre-approved playbooks for scheduled runs, run those automatically for P0 items only and leave the rest as the digest.
 

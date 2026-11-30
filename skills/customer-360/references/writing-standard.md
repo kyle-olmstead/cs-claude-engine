@@ -57,6 +57,47 @@ Short replies (a setup confirmation, a one-account health check) use steps 1 to 
 - **Honest about gaps.** If a source is not connected, say what we could not see and how it limits
   the conclusion, in one sentence.
 
+## The last step: the humanizer pass
+
+Nothing the engine writes is finished until it has been through the bundled `humanizer` skill
+(`${CLAUDE_PLUGIN_ROOT}/skills/humanizer/SKILL.md`). Read that file once per conversation. Use it
+in embedded mode: mark the patterns, draft, check and rewrite without showing any of that work,
+and deliver only the final text. Never show the draft or the list of remaining patterns.
+
+**What gets the pass.** Every reply, progress note, question, digest, brief, CRM task or note
+text, chat alert and saved document.
+
+**Where it is a separate, required step.** Plans, and anything a customer will read. Run the full
+process, all patterns, on each of these before the file is written or the text is shown:
+
+- every communication draft (`comm_<n>.md`) and its `body_markdown` in the action;
+- in-app nudge copy;
+- the plans: renewal plan, unblock plan, expansion brief, feature audit narrative, escalation
+  brief, and "The plan" section of any reply;
+- business review material: narrative, slide script, talk tracks and the pre-read.
+
+A customer who reads a draft should hear the CSM. If the user has given a sample of their own
+writing, match it as the skill's Voice section describes. Without one, write a short, specific
+note from one person to another.
+
+**What the pass may not change.**
+
+- Facts. Numbers, dates, dollar amounts, scores, names and roles stay exactly as the action has
+  them. The pass adds no fact, opinion or promise that is not already in the action, and the
+  guardrails (no pricing, no roadmap dates, no promised outcomes) still hold.
+- Customer quotes. They are evidence and stay word for word.
+- Anything a machine reads: JSON, YAML front-matter, evidence paths, file names, field names and
+  the codes under "Details for the CSM".
+- Length limits. A communication stays under 180 words, an email nudge under 120, an in-app nudge
+  under 50.
+- The shape of a reply. This document decides structure: the section order, the plan table, the
+  approval checklist and the bold account name that opens a digest line all stay. The humanizer
+  decides how the sentences inside them read.
+
+If a rewrite changes a communication, write the same text to the `comm_<n>.md` file and to
+`body_markdown` in the action, then validate. The text the validator checked is the text the user
+sees.
+
 ## Translation table
 
 | Internal term | Write instead |
