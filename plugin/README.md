@@ -44,6 +44,10 @@ A CRM connector is enough to start: HubSpot or Salesforce. Each extra connection
 
 Contact emails are stored as hashes in the working files. Nothing is sent to the author of this plugin.
 
+## Privacy
+
+[Privacy](PRIVACY.md): what the plugin reads, what it stores and where, and who processes the data.
+
 ## Limits
 
 The health score is a reasoned default. Check it against your own renewals after a quarter and adjust the weights in `config/health_weights.json`. The default benchmarks, feature catalog and price book in `config/default_catalogs.json` are placeholders until you supply your own.

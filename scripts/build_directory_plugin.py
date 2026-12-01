@@ -33,6 +33,7 @@ HAND_MAINTAINED = {
     ".claude-plugin/plugin.json",
     ".claude-plugin/icon.png",
     "README.md",
+    "PRIVACY.md",
     "skills/customer-360/references/by-hand.md",
 }
 
@@ -223,7 +224,7 @@ _SCRIPT_TEXT = re.compile(r"[Pp]ython|metrics_calculator|pip install|\bcurl\b|\b
 # Reference documents keep their mentions of the full repository (the banner explains them), and the
 # two hand-written files name Python only to say this edition has none.
 _SCRIPT_TEXT_EXEMPT = ("docs/", "playbooks/", "CONNECTORS.md", "skills/customer-360/references/tools/", "skills/humanizer/",
-                       "README.md", "skills/customer-360/references/by-hand.md")
+                       "README.md", "PRIVACY.md", "skills/customer-360/references/by-hand.md")
 
 
 def lint() -> list:
