@@ -14,6 +14,8 @@ jobs:
       - run: python -m src.orchestrator --input examples/sample_customer_360.json --offline --out /tmp/o
       - run: python scripts/sync_health_weights.py --check
       - run: python scripts/roi_model.py --json > /dev/null
+      - name: plugin/ (the directory edition) is rebuilt and breaks no directory rule
+        run: python scripts/build_directory_plugin.py --check
   dbt:
     runs-on: ubuntu-latest
     steps:
