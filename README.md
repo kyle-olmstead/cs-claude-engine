@@ -228,12 +228,13 @@ The same engine can run as a scheduled job against your data warehouse (every ac
 
 ```
 cs-claude-engine/
+├── plugin/        The script-free edition submitted to Claude's plugin directory. Generated: edit the sources, then run scripts/build_directory_plugin.py
 ├── skills/        11 plugin skills: what runs when you talk to it, plus the humanizer pass every piece of writing goes through
 ├── prompts/       8 versioned prompts: how the engine reasons (guardrails built in)
 ├── src/           Python: health score, retention math, orchestrator, validator, CRM/enrichment/transcript tools
 ├── src/schemas/   The two contracts: customer_360.json (input) and playbook_action.json (output)
 ├── dbt/           A runnable dbt project: sources, 14 staging models, the two marts, tests, and seeds that build on your laptop
-├── scripts/       Seed generator, SQL↔Python parity check, weight sync, ROI calculator
+├── scripts/       Seed generator, SQL↔Python parity check, weight sync, ROI calculator, directory-edition builder
 ├── docs/          Server quickstart · architecture · metrics (every formula) · playbook index · ROI memo
 ├── playbooks/     Long-form operating playbooks with triggers, timelines, roles, exit criteria
 ├── CONNECTORS.md  How tool categories map to real products
