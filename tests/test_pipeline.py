@@ -14,7 +14,7 @@ from src.validation import validate_c360
 from src.prompts import PromptRegistry
 from src.testing import OfflineEmitter
 from src.triggers import PLAYBOOKS, evaluate_triggers, registry_table
-from src.validation import check_evidence, check_recipients, cooldown_active, enforce_policy, validate_action
+from src.validation import check_commercial_terms, check_evidence, check_recipients, cooldown_active, enforce_policy, validate_action
 from src.views import view_for
 from tests.fakes import FakeClient, Resp
 
@@ -202,6 +202,17 @@ def test_recipient_must_be_current_stakeholder(good_action, view):
     assert any("has left the account" in e for e in check_recipients(bad, view))
     bad["communications"][0]["recipient_contact_id"] = "ct_nobody"
     assert any("not in relationship.stakeholders" in e for e in check_recipients(bad, view))
+
+
+def test_draft_with_a_discount_or_promise_is_refused(good_action):
+    assert check_commercial_terms(good_action) == []
+    for sentence, label in [("If you renew this month I can offer a 20% discount.", "discount"),
+                            ("We guarantee you will cut prep time in half.", "guarantee"),
+                            ("I can waive the onboarding fee.", "waived")]:
+        bad = json.loads(json.dumps(good_action))
+        bad["communications"][0]["body_markdown"] += "\n\n" + sentence
+        errors = check_commercial_terms(bad)
+        assert errors and label in errors[0], (sentence, errors)
 
 
 def test_policy_floors_never_break_schema(good_action, view):

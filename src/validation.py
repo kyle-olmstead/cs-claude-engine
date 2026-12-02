@@ -222,16 +222,44 @@ def enforce_policy(action: Dict[str, Any], confidence_floor: float = CONFIDENCE_
 
 
 # --------------------------------------------------------------------------------------
+# Commercial terms in customer drafts
+# --------------------------------------------------------------------------------------
+
+# A customer draft may not quote a price, offer a discount or concession, or promise an outcome.
+# The prompts say so; this makes the validator refuse a draft that does it anyway.
+_COMMERCIAL_TERMS = [
+    (re.compile(r"\bdiscount", re.I), "a discount"),
+    (re.compile(r"\b\d{1,3}\s?%\s?off\b", re.I), "a percentage off"),
+    (re.compile(r"\bpric(?:e|es|ed|ing)\b", re.I), "pricing"),
+    (re.compile(r"\bfree\s+(?:month|months|year|years|seat|seats|licen[cs]e|licen[cs]es)\b", re.I), "free product"),
+    (re.compile(r"\bwaiv(?:e|es|ed|ing)\b", re.I), "a waived fee"),
+    (re.compile(r"\bguarante(?:e|es|ed|eing)\b", re.I), "a guarantee"),
+    (re.compile(r"\b(?:I|we)(?:\s+can|\s+will)?\s+promise\b", re.I), "a promise"),
+]
+
+
+def check_commercial_terms(action: Dict[str, Any]) -> List[str]:
+    errors: List[str] = []
+    for i, comm in enumerate(action.get("communications", [])):
+        text = f"{comm.get('subject') or ''}\n{comm.get('body_markdown') or ''}"
+        for pattern, label in _COMMERCIAL_TERMS:
+            m = pattern.search(text)
+            if m:
+                errors.append(f"communications[{i}] contains {label} ({m.group(0)!r}); a draft may not quote a price, offer a concession or promise an outcome")
+    return errors
+
+
+# --------------------------------------------------------------------------------------
 # Composite
 # --------------------------------------------------------------------------------------
 
 def validate_action(action: Dict[str, Any], c360: Dict[str, Any], schema: Dict[str, Any]) -> List[str]:
-    """Schema → evidence → recipients. Returns the error list (empty = valid). Does not apply policy."""
+    """Schema → evidence → recipients → commercial terms. Returns the error list (empty = valid). Does not apply policy."""
     errors = schema_errors(action, schema)
     if errors:
         return errors
     ev_errors, _ = check_evidence(action, c360)
-    return ev_errors + check_recipients(action, c360)
+    return ev_errors + check_recipients(action, c360) + check_commercial_terms(action)
 
 
 def cooldown_active(playbook_id: str, actions_last_30d: List[Dict[str, Any]], today: date) -> Optional[str]:
