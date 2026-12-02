@@ -126,7 +126,7 @@ the score at 60. Coverage is 100%, so the result is **60, yellow**.
 
 ## 3. Checking a playbook action
 
-Run these four checks in order on every action before showing it. Fix what fails and check again.
+Run these five checks in order on every action before showing it. Fix what fails and check again.
 
 **Schema.** Check the action against `${CLAUDE_PLUGIN_ROOT}/src/schemas/playbook_action.json`
 the same way as in section 1.
@@ -146,6 +146,11 @@ positions in brackets, counted from 0).
 `relationship.stakeholders[]`. The action fails if that person has `left_company_at` set or
 `enrichment.employer_matches_account` is false. Every id in `cc_contact_ids` must also be a
 stakeholder.
+
+**Commercial terms.** Read the subject and body of every communication. The action fails if either
+quotes a price, offers a discount, free product or a waived fee, or makes a guarantee or a promise
+of an outcome. Remove the sentence. Pricing and concessions belong to the person who owns the
+contract.
 
 **Policy floors.** Apply each of these, and record every change you make in
 `data_quality_flags` as `policy: <what changed>`. Never alter free text to satisfy a floor.
