@@ -1,8 +1,9 @@
 """
 Build `plugin/`: the script-free edition of the plugin for Claude's plugin directory.
 
-The directory accepts only Markdown, text, JSON, YAML and images from organizations that are
-not Verified, so the repository root (Python, SQL, CSV seeds) cannot be submitted as it is.
+The directory accepts only Markdown, text, JSON and YAML from organizations that are
+not Verified, and its policy check refuses images and fonts the plugin does not need (the listing
+icon included), so the repository root (Python, SQL, CSV seeds) cannot be submitted as it is.
 This script copies the skills, prompts and reference documents into `plugin/`, rewrites every
 instruction that runs a script into one that points at the written rules in
 `plugin/skills/customer-360/references/by-hand.md`, and exports the default catalogs as JSON.
@@ -31,7 +32,6 @@ from src.catalogs import CATALOGS  # noqa: E402
 # Written for the directory edition and kept in plugin/ itself. plugin.json's version is synced.
 HAND_MAINTAINED = {
     ".claude-plugin/plugin.json",
-    ".claude-plugin/icon.png",
     "README.md",
     "PRIVACY.md",
     "skills/customer-360/references/by-hand.md",
@@ -219,7 +219,7 @@ def _synced_manifest() -> bytes:
 
 
 # What the directory refuses from an organization that is not Verified, as far as a file check can tell.
-_ALLOWED_SUFFIXES = {".md", ".json", ".png"}
+_ALLOWED_SUFFIXES = {".md", ".json"}
 _SCRIPT_TEXT = re.compile(r"[Pp]ython|metrics_calculator|pip install|\bcurl\b|\bwget\b|git clone|_API_KEY|_TOKEN|src/(?!schemas/)[a-z_/]+\.py")
 # Reference documents keep their mentions of the full repository (the banner explains them), and the
 # two hand-written files name Python only to say this edition has none.
@@ -239,7 +239,7 @@ def lint() -> list:
             problems.append(f"{rel}: file type the directory refuses")
         if data.startswith(b"#!"):
             problems.append(f"{rel}: starts with #!")
-        if p.suffix != ".png" and len(data) > 256 * 1024:
+        if len(data) > 256 * 1024:
             problems.append(f"{rel}: over 256 KiB")
         if p.suffix == ".md" and not rel.startswith(_SCRIPT_TEXT_EXEMPT):
             for m in _SCRIPT_TEXT.finditer(data.decode()):
