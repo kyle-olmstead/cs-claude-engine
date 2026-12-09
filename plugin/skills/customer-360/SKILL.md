@@ -40,11 +40,11 @@ It names, for every Customer 360 field: the category it comes from, how to compu
 records when the connector only exposes records, the fallback source, and the flag to set when
 nothing is available.
 
-When the stack profile maps a category to a tool that has its own map in
-`${CLAUDE_PLUGIN_ROOT}/skills/customer-360/references/tools/` (for example `intercom.md`,
-`amplitude.md`, `stripe.md`), read that map for the block: it names the connector tools to call,
+When the stack profile maps a category to a tool that has its own map in the
+companion plugin `cs-engine-tool-maps` (for example Intercom, Amplitude or Stripe) and that plugin
+is installed, load its `tool-maps` skill and read that map for the block: it names the connector tools to call,
 how to match the tool's records to this account, the exact vendor fields, and the vocabulary
-translations. The tool map wins over the generic rule where they differ. Work block by block:
+translations. The tool map wins over the generic rule where they differ. Without the companion plugin, use the generic rule. Work block by block:
 
 1. `contract`: ARR, term, seats, payment status, contraction, renewal opportunity (`~~billing`
    first, `~~crm` fallback).

@@ -62,8 +62,10 @@ and suggest connecting one before continuing.
 
 ## Step 2b: Check each mapped tool
 
-For every connected tool that has a map in `${CLAUDE_PLUGIN_ROOT}/skills/customer-360/references/tools/`,
-run the read described under that map's "Setup check" and record the result in the stack
+The per-tool maps ship in the companion plugin `cs-engine-tool-maps`. If it is not installed, say
+once that installing it adds a map for each of the tools it covers, skip this step, and go on
+with the generic rules. If it is installed, load its `tool-maps` skill, and for every connected
+tool that has a map there, run the read described under that map's "Setup check" and record the result in the stack
 profile's status column using the wording the map gives (for example
 `connected (mapped; confirmed)` or `connected (mapped; CSAT not on this plan)`). These maps were
 written from vendor documentation; the check is what confirms them in this workspace. For chat,

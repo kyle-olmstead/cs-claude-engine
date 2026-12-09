@@ -1,0 +1,20 @@
+{
+  "name": "cs-engine-tool-maps",
+  "version": "1.8.3",
+  "description": "Per-tool field maps for the cs-engine plugin. For each of 24 tools (support desks, call recorders, product analytics, billing, enrichment, data warehouses, a CS platform, chat, email, calendar and documents) a map names the connector tools to call, how records match the CRM account, each vendor field, the vocabulary, and a setup check. Reference documents only; install it beside cs-engine.",
+  "author": {
+    "name": "Kyle Olmstead",
+    "url": "https://github.com/kyle-olmstead"
+  },
+  "homepage": "https://github.com/kyle-olmstead/cs-claude-engine",
+  "repository": "https://github.com/kyle-olmstead/cs-claude-engine",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://github.com/kyle-olmstead/cs-claude-engine/blob/main/plugin-tool-maps/PRIVACY.md",
+  "keywords": [
+    "customer-success",
+    "cs-engine",
+    "field-maps",
+    "connectors",
+    "customer-360"
+  ]
+}
