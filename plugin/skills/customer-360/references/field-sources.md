@@ -27,7 +27,7 @@ Conventions used below:
 - `benchmarks`: starts at line 178
 - `cs platform` (Gainsight): at the end of the file
 
-**Tool-specific maps.** This file gives the generic rule for each field. When the connected tool has its own map in `tools/` beside this file (Intercom, Pylon, Zoho Desk, HubSpot Service Hub, Fireflies, Fathom, Amplitude, Mixpanel, Pendo, PostHog, Stripe, Chargebee, Apollo, ZoomInfo, Gainsight), use that map for its block: it wins where the two differ.
+**Tool-specific maps.** This file gives the generic rule for each field. When the connected tool has its own map in the companion plugin `cs-engine-tool-maps` (Intercom, Pylon, Zoho Desk, HubSpot Service Hub, Fireflies, Fathom, Amplitude, Mixpanel, Pendo, PostHog, Stripe, Chargebee, Apollo, ZoomInfo, Gainsight), use that map for its block: it wins where the two differ.
 
 ---
 
@@ -182,7 +182,7 @@ Segment defaults from `benchmarks` in `${CLAUDE_PLUGIN_ROOT}/config/default_cata
 
 ## `~~cs platform` (Gainsight CS)
 
-When the stack profile maps Gainsight, read it *after* the CRM, as a second opinion on health and as the record of work already in flight. The full map (connector tools, account matching, every field, the score and stage vocabularies, and the setup check) is `tools/gainsight.md` in this folder. The rules that hold for any CS platform:
+When the stack profile maps Gainsight, read it *after* the CRM, as a second opinion on health and as the record of work already in flight. The full map (connector tools, account matching, every field, the score and stage vocabularies, and the setup check) is `gainsight.md` in the companion plugin `cs-engine-tool-maps`. The rules that hold for any CS platform:
 
 - The engine's own score is computed separately; the platform's score goes in `health.mart_score` and the drift between them is reported, never averaged.
 - The CRM wins on ARR and renewal date when the two disagree; report a disagreement over 5 percent as `arr_source_disagreement`.

@@ -34,6 +34,10 @@ The eleventh skill, `humanizer`, runs inside the others.
 
 A CRM connector is enough to start: HubSpot or Salesforce. Each extra connection sharpens the picture: a support desk, a call recorder, a survey tool, product analytics or a data warehouse, billing, contact enrichment, chat, email, calendar and documents. With a source missing, the engine says what it could not see and lowers its confidence. `CONNECTORS.md` lists which products fill each role.
 
+## Tool maps
+
+The engine reads each kind of tool by a generic rule. For 24 products there is also a map written for that product: which connector tools to call, how its records match the CRM account, each vendor field, and a setup check. The maps are in a companion plugin, `cs-engine-tool-maps`, because the two together are over the size the directory accepts in one plugin. Install it beside this one and run `cs-setup` again. Without it the engine works from the generic rules.
+
 ## What it reads, writes and runs
 
 - **Runs:** nothing. This plugin contains no scripts, hooks or servers of its own. It is instructions, prompts, reference documents and two JSON schemas. Claude works the health score and the checks by hand from the written rules and shows the arithmetic.

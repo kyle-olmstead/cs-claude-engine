@@ -1,6 +1,6 @@
 {
   "name": "cs-engine",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "description": "A Customer Success operating system for your book of business. Builds a Customer 360 from the CRM, support desk, call recorder, surveys and product data you already have connected; scores health and explains the score; finds the cause of churn risk; and writes renewal, onboarding, adoption, expansion and business review plans with a draft of the first email. Nothing is sent or changed without your approval.",
   "author": {
     "name": "Kyle Olmstead",
