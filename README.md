@@ -103,7 +103,7 @@ Those hours are time, not cash. The cash shows up in what a leader does with 30 
 
 The engine pays for itself if it saves one $13,400 renewal a year, and the one-seat case stays positive even if bigger books cost half a point of retention.
 
-These are modeled figures, not customer results. An earlier version of this engine, built for lifecycle marketing, ran on a consulting client's HubSpot and invoice data and surfaced $265K in lapsed retainers that CRM reporting had missed. This version adapts the same method to customer success and has not yet run inside a CS team. The full memo explains every number in plain English, names what could go wrong, separates what is verified from what you should test yourself, and ships with the calculator so you can rerun it with your own figures: [`docs/04_ROI_MEMO.md`](docs/04_ROI_MEMO.md).
+These are modeled figures, not customer results. An earlier version of this engine, built for lifecycle marketing, ran on a consulting client's HubSpot and invoice data. It surfaced **$265K** in lapsed retainers that standard CRM reporting had missed, **$318K** in dormant revenue from accounts that deal-only tracking could not see, and **$36.8K** in overdue cash. This version adapts the same method to customer success and has not yet run inside a CS team. The full memo explains every number in plain English, names what could go wrong, separates what is verified from what you should test yourself, and ships with the calculator so you can rerun it with your own figures: [`docs/04_ROI_MEMO.md`](docs/04_ROI_MEMO.md).
 
 ---
 
