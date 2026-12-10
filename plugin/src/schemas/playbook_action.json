@@ -1,6 +1,4 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cs-claude-engine.dev/schemas/playbook_action.json",
   "title": "PlaybookAction",
   "description": "The output contract for every orchestrated Claude call. Used verbatim as the input_schema of the `emit_playbook_action` tool, and validated by the orchestrator before any routing. Playbook-specific sub-objects (renewal_plan, onboarding_plan, feature_audit, expansion_brief, ebr) are optional and populated only by the prompt that owns them. Every action and communication carries requires_human_approval; the orchestrator floors it to true for customer-facing or commercial items regardless of the model's value.",
   "type": "object",

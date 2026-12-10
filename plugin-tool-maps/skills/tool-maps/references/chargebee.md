@@ -122,26 +122,12 @@ A pass is: step 1 returns a subscription with `subscription_items[].item_price_i
 - **Consolidated invoices** have no `Invoice.subscription_id`. Use `line_items[].subscription_id`.
 - **Line item fields** `date_from`, `date_to`, `quantity`, `amount` and `discount_amount` appear in Chargebee's invoice sample but are not defined field by field. Confirm them on the first real invoice.
 - **Rate limits** are per site per minute: Starter 150, Performance 1,000, Enterprise 3,500 by default, test sites 150. A 40-account book at about 5 calls each is about 200 calls, so on Starter spread a book review over two minutes or more. A limit hit returns HTTP 429.
-- **Access.** An admin turns on MCP access under Settings > Configure Chargebee > Agentic AI > MCP Servers and picks the toolsets. With OAuth, tools are limited to what the signed-in user can see. OAuth does not work on sites with Multi-Business Entity enabled; those need an API key. Admins can also constrain tool inputs per tool.
+- **Access.** An admin turns on MCP access under Settings > Configure Chargebee > Agentic AI > MCP Servers and picks the toolsets. With OAuth, tools are limited to what the signed-in user can see. OAuth does not work on sites with Multi-Business Entity enabled; those need a key-based connection. Admins can also constrain tool inputs per tool.
 - **Regions.** The connector has separate US, EU and AU endpoints. Connect the one the site lives in.
 - **Timestamps** are UTC seconds. Convert to dates in UTC.
 - **Event retention** is not stated in the docs opened for this map, so events are not used for the 90-day value.
 
 ## Sources
 
-- Chargebee connector in Claude's directory: https://claude.com/connectors/chargebee
-- Chargebee MCP servers overview: https://www.chargebee.com/docs/billing/2.0/ai-in-chargebee/chargebee-mcp.md
-- Data Lookup MCP server (toolsets, auth, endpoints): https://www.chargebee.com/docs/billing/2.0/ai-in-chargebee/data-lookup-agent
-- Third-party mirror of the full 45-tool list (used only for names marked unconfirmed): https://hackceleration.com/resources/integrations/claude/chargebee
-- Subscriptions API: https://apidocs.chargebee.com/docs/api/subscriptions
-- Subscription object (items, contract term, discounts): https://apidocs.chargebee.com/docs/api/subscriptions/subscription-object.md
-- Invoice object: https://apidocs.chargebee.com/docs/api/invoices/invoice-object.md
-- Customer object: https://apidocs.chargebee.com/docs/api/customers/customer-object.md
-- Item object: https://apidocs.chargebee.com/docs/api/items/item-object.md
-- Item price object: https://apidocs.chargebee.com/docs/api/item_prices/item-price-object.md
-- Events: https://apidocs.chargebee.com/docs/api/events.md
-- Regular vs Flexible MRR: https://www.chargebee.com/docs/billing/2.0/reports-and-analytics/flexi-mrr-vs-regular-mrr
-- RevenueStory Total MRR: https://www.chargebee.com/docs/billing/2.0/kb/reports-and-analytics/how-is-total-mrr-metric-in-revenuestory-calculated
-- API limits: https://www.chargebee.com/docs/billing/2.0/kb/platform/what-are-the-chargebee-api-limits
-- HubSpot integration: https://www.chargebee.com/docs/billing/2.0/integrations/hubspot
-- Salesforce integration: https://www.chargebee.com/docs/billing/2.0/integrations/salesforce-integration-guide
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

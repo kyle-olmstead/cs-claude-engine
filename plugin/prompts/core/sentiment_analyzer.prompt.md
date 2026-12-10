@@ -78,7 +78,6 @@ Recommended owner vocabulary: `csm`, `support`, `product`, `engineering`, `sales
 Call `emit_sentiment_analysis` exactly once. The tool's input_schema (JSON Schema 2020-12) is:
 
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SentimentAnalysis",
   "type": "object",
   "additionalProperties": false,

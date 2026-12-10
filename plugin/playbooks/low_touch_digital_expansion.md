@@ -2,8 +2,8 @@
 
 > This copy ships with the script-free edition of the plugin. Paths under `src/` (other than
 > `src/schemas/`), `dbt/`, `scripts/` and `tests/`, and any command that runs them, belong to the
-> full repository at https://github.com/kyle-olmstead/cs-claude-engine. In Claude, ask for a playbook by name and the
-> matching skill runs it.
+> full repository, which this plugin's README links to. In Claude, ask for a playbook by name and
+> the matching skill runs it.
 
 > **In plain English.** How to grow hundreds of small accounts you can't call individually. The engine finds the ones already outgrowing their plan (more people active than seats bought, users bumping into features they don't have) and sends one honest, evidence-based nudge, never more than two in two weeks, and never to an account with an open problem. Bigger opportunities get handed to a person. §7 (what a nudge is allowed to say) is the part worth reading even if you never run the playbook.
 

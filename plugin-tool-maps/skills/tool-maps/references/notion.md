@@ -6,7 +6,7 @@ Notion supplies what the team keeps on account pages: kickoff notes and the kick
 
 ## What the connector exposes
 
-Claude's directory lists 13 tools, made by Notion, at `https://mcp.notion.com/mcp`: `search`, `fetch`, `create-pages`, `update-page`, `move-pages`, `duplicate-page`, `create-database`, `update-database`, `create-comment`, `get-comments`, `get-users`, `get-self`, `get-user`. Notion's own tool page lists the same tools with a `notion-` prefix (`notion-search`, `notion-fetch`, `notion-create-pages`) and many more. Use the names the session shows. The names were not seen in a live session for this map.
+Claude's directory lists 13 tools, made by Notion: `search`, `fetch`, `create-pages`, `update-page`, `move-pages`, `duplicate-page`, `create-database`, `update-database`, `create-comment`, `get-comments`, `get-users`, `get-self`, `get-user`. Notion's own tool page lists the same tools with a `notion-` prefix (`notion-search`, `notion-fetch`, `notion-create-pages`) and many more. Use the names the session shows. The names were not seen in a live session for this map.
 
 - `search` (`notion-search`): searches page content, titles and workspace users, up to 50 results. Notion says it uses AI search on plans that include it, else keyword search. Filters for creator, location (page, data source or teamspace), creation date and title work on every plan. Filters for editor and last-edited date, and date sorting, need Business or Enterprise with Notion AI. Results may include `path`. Whether results carry timestamps is not documented.
 - `fetch` (`notion-fetch`): one page, database, data source or view by URL or ID, with its content and properties. Notion says fetched pages include `path` and `page_last_edited_at`. Large pages can come back with truncated subtrees and IDs to fetch separately.
@@ -108,10 +108,5 @@ Record one of these in the stack profile's status column:
 
 ## Sources
 
-- [Claude connector directory: Notion](https://claude.com/connectors/notion)
-- [Notion: Notion MCP overview](https://developers.notion.com/docs/mcp)
-- [Notion: Supported MCP tools](https://developers.notion.com/docs/mcp-supported-tools)
-- [Notion: Supported MCP tools, search, fetch and create-pages details](https://developers.notion.com/guides/mcp/mcp-supported-tools)
-- [Notion API: Page object](https://developers.notion.com/reference/page)
-- [Notion Help: Notion MCP (permissions and admin controls)](https://www.notion.com/help/notion-mcp)
-- [Notion Help: Sharing and permissions](https://www.notion.com/help/sharing-and-permissions)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

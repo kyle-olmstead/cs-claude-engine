@@ -25,14 +25,14 @@ A Stripe customer is tied to the CRM company in this order:
 
 1. **CRM property holding the Stripe customer id** (`cus_...`). Setup names the property. Retrieve each customer directly. This is the strongest link.
 2. **Stripe customer `metadata` key holding the CRM company id.** Setup names the key. Find it with customer search, `metadata["<key>"]:"<crm id>"`. Customer search is not in Stripe's list of supported MCP methods, though `stripe_api_read` accepts any `GET`; confirm it answers in setup.
-3. **Email domain.** Search `email~"@<domain>"` (substring match, at least 3 characters) for the CRM company's primary domain, or list customers with `email` (exact and case-sensitive) for each known contact. Accept a match only when every returned customer shares the domain and no other CRM company claims that domain. Never match on a free-mail domain such as gmail.com.
+3. **Email domain.** Search `email~"@<domain>"` (substring match, at least 3 characters) for the CRM company's primary domain, or list customers with `email` (exact and case-sensitive) for each known contact. Accept a match only when every returned customer shares the domain and no other CRM company claims that domain. Never match on a free-mail domain such as Gmail's.
 4. **Name.** Never auto-match on `name`. Show the candidates and let the user confirm once.
 
 When several Stripe customers belong to one CRM company, sum them and list every customer id in the evidence. When nothing matches, do not guess: fill the contract block from the CRM fallback in `field-sources.md` and flag `billing_account_unmatched`. Use the live account only (`livemode: true`); never mix sandbox data into a Customer 360.
 
 ## Setup check
 
-1. Call `list_available_accounts_or_orgs`. Pick the live account and record its `stripe_context` in the stack profile (an account id, not a secret).
+1. Call `list_available_accounts_or_orgs`. Pick the live account and record its `stripe_context` in the stack profile (an account id, nothing private).
 2. For one customer the user names, list subscriptions with `customer` and `status=all`, `limit=3`.
 3. List that customer's invoices with `status=open`.
 
@@ -123,26 +123,5 @@ A pass is: step 2 returns `items.data[].current_period_end` and `items.data[].pr
 
 ## Sources
 
-- Stripe MCP server (tools, auth, confirmations, supported methods): https://docs.stripe.com/mcp
-- Stripe connector in Claude's directory: https://claude.com/connectors/stripe
-- Subscription object: https://docs.stripe.com/api/subscriptions/object
-- List subscriptions: https://docs.stripe.com/api/subscriptions/list
-- Subscription item object: https://docs.stripe.com/api/subscription_items/object
-- Price object: https://docs.stripe.com/api/prices/object
-- Subscription schedule object: https://docs.stripe.com/api/subscription_schedules/object
-- Invoice object: https://docs.stripe.com/api/invoices/object
-- List invoices: https://docs.stripe.com/api/invoices/list
-- Invoice line item object: https://docs.stripe.com/api/invoice-line-item/object
-- Customer object: https://docs.stripe.com/api/customers/object
-- List customers: https://docs.stripe.com/api/customers/list
-- Search customers: https://docs.stripe.com/api/customers/search
-- Search query language: https://docs.stripe.com/search
-- Coupon object: https://docs.stripe.com/api/coupons/object
-- Discount object: https://docs.stripe.com/api/discounts/object
-- List events (30-day window): https://docs.stripe.com/api/events/list
-- Item-level billing periods (2025-03-31.basil): https://docs.stripe.com/changelog/basil/2025-03-31/deprecate-subscription-current-period-start-and-end
-- Mixed intervals (2025-07-30.basil): https://docs.stripe.com/changelog/basil/2025-07-30/support-mixed-intervals
-- Billing analytics and MRR definition: https://docs.stripe.com/billing/subscriptions/analytics
-- MRR and ARR support article: https://support.stripe.com/questions/understanding-monthly-recurring-revenue-(mrr)-and-annual-recurring-revenue-(arr)
-- Rate limits and read allocations: https://docs.stripe.com/rate-limits
-- Currencies and minor units: https://docs.stripe.com/currencies
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

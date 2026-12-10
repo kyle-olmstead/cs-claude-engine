@@ -1,6 +1,6 @@
-# Apollo.io
+# Apollo
 
-**Category:** `~~enrichment` · **Claude connector:** Apollo.io · **Status:** mapped from vendor documentation on 2026-10-20; not yet run against a live account. Confirm in `cs-setup`.
+**Category:** `~~enrichment` · **Claude connector:** Apollo · **Status:** mapped from vendor documentation on 2026-10-20; not yet run against a live account. Confirm in `cs-setup`.
 
 Apollo supplies the current employer and title of the champion, executive sponsor and economic buyer. That fills `relationship.stakeholders[].enrichment`, which drives champion-change detection: `relationship.champion.status` (half of the relationship component, and the `champion_departed_no_replacement` cap at 60) and the JobChange term of the ECRI.
 
@@ -52,7 +52,7 @@ Record one of these in the status column:
 
 ## Field map
 
-| Customer 360 field | Source in Apollo.io | How to derive | If unavailable |
+| Customer 360 field | Source in Apollo | How to derive | If unavailable |
 |---|---|---|---|
 | `relationship.stakeholders[].enrichment.provider` | `person.id` | Literal `apollo` when a `person` is returned. | `enrichment_unavailable` |
 | `relationship.stakeholders[].enrichment.enriched_at` | `person.id` | Date of the lookup (today). Apollo returns no person-level "last verified" date. `employment_history[].updated_at` can be null (it is null in Apollo's own example). | `enrichment_unavailable` |
@@ -101,13 +101,5 @@ Record one of these in the status column:
 
 ## Sources
 
-- [Apollo docs: Apollo MCP](https://docs.apollo.io/docs/apollo-mcp.md)
-- [Apollo knowledge base: Integrate Apollo with Claude](https://knowledge.apollo.io/hc/en-us/articles/43827318678541-Integrate-Apollo-with-Claude)
-- [Claude directory: Apollo connector](https://claude.com/connectors/apollo)
-- [Apollo API: People Enrichment](https://docs.apollo.io/reference/people-enrichment)
-- [Apollo API: People Enrichment (response schema)](https://docs.apollo.io/reference/people-enrichment.md)
-- [Apollo API: Bulk People Enrichment](https://docs.apollo.io/reference/bulk-people-enrichment.md)
-- [Apollo API: Organization Enrichment](https://docs.apollo.io/reference/organization-enrichment.md)
-- [Apollo API: Rate limits](https://docs.apollo.io/reference/rate-limits.md)
-- [Apollo knowledge base: Use Job Change Alerts to enrich contacts](https://knowledge.apollo.io/hc/en-us/articles/5130064363661)
-- [Apollo knowledge base: Apollo data overview](https://knowledge.apollo.io/hc/en-us/articles/19331318468621)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

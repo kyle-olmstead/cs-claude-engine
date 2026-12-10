@@ -2,8 +2,8 @@
 
 > This copy ships with the script-free edition of the plugin. Paths under `src/` (other than
 > `src/schemas/`), `dbt/`, `scripts/` and `tests/`, and any command that runs them, belong to the
-> full repository at https://github.com/kyle-olmstead/cs-claude-engine. In Claude, ask for a playbook by name and the
-> matching skill runs it.
+> full repository, which this plugin's README links to. In Claude, ask for a playbook by name and
+> the matching skill runs it.
 
 > **In plain English.** Every number the engine uses, defined once, so nobody argues about the formula in a meeting. Retention numbers (Part A) tell you what already happened; health and adoption numbers (Part B) tell you what's about to; sentiment and relationship numbers (Part C) tell you how people feel about you; capacity numbers (Part D) tell you whether the team can cover the book. If you only read one section: **B1** (how the health score is built and how to check it against your own churn) and **Part E** (what "good" looks like for a company your size).
 
@@ -41,7 +41,7 @@ Churn        = Σ ARR_a(t0)                             for a ∈ cohort, ARR_a(
 
 **Implementation.** `dbt/models/marts/mart_retention_nrr_grr.sql` (one row per period, segment and `window_type`, where `window_type` is `monthly` or `ttm`; the ratio is in `nrr`, with `grr` beside it); `metrics_calculator.cohort_retention()`.
 
-**Benchmarks.** Enterprise SaaS top-quartile TTM NRR ≥ 120%; median ≈ 105%; < 100% means the installed base is shrinking before new logos.
+**Benchmarks.** Enterprise SaaS top-quartile TTM NRR ≥ 120%; median ≈ 105%; < 100% means the existing customer base is shrinking before new logos.
 
 **Gotchas.**
 * Multi-year ramps: an account contracted at $100k Y1 / $150k Y2 shows "expansion" at the ramp date with no CSM action. Tag ramp-driven ARR changes (`arr_change_reason = 'contract_ramp'`) and report NRR with and without them.
@@ -108,7 +108,7 @@ HealthScore = clamp( Σ_i w_i · C_i  +  TrendAdj , 0, 100 )   subject to overri
 Σ w_i = 1
 ```
 
-**Components and default weights** (`dbt_project.yml` `vars.health_weights`, mirrored in `health_score.DEFAULT_WEIGHTS`):
+**Components and default weights** (the dbt project's `vars.health_weights`, mirrored in `health_score.DEFAULT_WEIGHTS`):
 
 | Component | Weight | Inputs (all 30-day unless noted) | Normalization |
 |---|---|---|---|

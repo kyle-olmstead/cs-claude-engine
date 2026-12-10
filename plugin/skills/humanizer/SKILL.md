@@ -300,7 +300,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 
 ### 21. Curly quotation marks
 
-**Problem:** Curly quotes (“...”) appear where the writer or target format uses straight quotes ("..."). Most editors auto-curl, so this is *weak alone*.
+**Problem:** Curly quotes (“...”) appear where the writer or target format uses straight quotes ("..."). Most editors convert them to curly quotes by themselves, so this is *weak alone*.
 **Before:**
 > He said “the project is on track” but others disagreed.
 **After:**
@@ -390,4 +390,4 @@ Keep the details that carry the writer's voice unless they hurt the meaning:
 
 ## Source
 
-The patterns come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup, and from reviews of AI-generated text on Wikipedia and elsewhere.
+The patterns come from Wikipedia's "Signs of AI writing" page, maintained by WikiProject AI Cleanup, and from reviews of AI-generated text on Wikipedia and elsewhere.

@@ -107,13 +107,5 @@ CSAT: `csat_responses[].score` is on a 1 to 5 scale. Use it as is.
 
 ## Sources
 
-- [Pylon MCP](https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp)
-- [Pylon connector in Claude's directory](https://claude.com/connectors/pylon)
-- [Issues API reference](https://docs.usepylon.com/pylon-docs/developer/api/api-reference/issues)
-- [Accounts API reference](https://docs.usepylon.com/pylon-docs/developer/api/api-reference/accounts)
-- [API conventions (search filters and pagination)](https://docs.usepylon.com/pylon-docs/developer/api/conventions.md)
-- [External IDs](https://docs.usepylon.com/pylon-docs/developer/api/external-ids.md)
-- [Issue statuses](https://docs.usepylon.com/pylon-docs/support-workflows/issues/statuses.md)
-- [CSAT](https://docs.usepylon.com/pylon-docs/support-workflows/csat.md)
-- [How can my customers set priority on a Pylon issue?](https://support.usepylon.com/articles/3737788575-how-to-set-up-priority-based-notifications-for-customer-tickets)
-- [HubSpot integration](https://docs.usepylon.com/pylon-docs/integrations/crm/hubspot.md)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

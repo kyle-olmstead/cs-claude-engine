@@ -27,7 +27,7 @@ Not used: `Meeting.default_summary`, `Meeting.action_items`, `Meeting.highlights
 A Fathom meeting carries no CRM account id. Tie it to the account by invitee email, in this order:
 
 1. An `Invitee.email` equals the email of a CRM contact on the account. Compare normalized emails (lower case, `+tag` removed), as `normalize_email` does.
-2. An `Invitee.email_domain` equals the CRM company domain or a subdomain of it, and that invitee has `is_external: true`. Personal domains (gmail.com, outlook.com and similar) never match by domain. Only rule 1 can match them.
+2. An `Invitee.email_domain` equals the CRM company domain or a subdomain of it, and that invitee has `is_external: true`. Personal domains (Gmail, Outlook and similar) never match by domain. Only rule 1 can match them.
 3. Corroboration only: `Meeting.crm_matches.companies[]`, when the team links a CRM inside Fathom. It never matches a call on its own.
 4. Nothing else. Fathom's own company attribution (organizer first, then attendee domains, then the most frequent domain) is not used. Do not guess. Leave the call out and say so under "What we could not see".
 
@@ -125,17 +125,5 @@ Record one of these in the status column:
 
 ## Sources
 
-- [Claude directory: Fathom connector](https://claude.com/marketplace/connectors/fathom)
-- [Fathom help: Claude connector](https://help.fathom.video/en/articles/11497793)
-- [Fathom developers: MCP overview](https://developers.fathom.ai/mcp-docs)
-- [Fathom developers: MCP with Claude](https://developers.fathom.ai/mcp-docs/claude)
-- [Fathom developers: MCP troubleshooting](https://developers.fathom.ai/mcp-docs/troubleshooting.md)
-- [Fathom developers: list meetings](https://developers.fathom.ai/api-reference/meetings/list-meetings)
-- [Fathom developers: get transcript](https://developers.fathom.ai/api-reference/recordings/get-transcript.md)
-- [Fathom developers: list teams](https://developers.fathom.ai/api-reference/teams/list-teams.md)
-- [Fathom developers: OpenAPI specification](https://developers.fathom.ai/api-reference/openapi.yaml)
-- [Fathom developers: API overview and rate limits](https://developers.fathom.ai/api-overview.md)
-- [Fathom developers: FAQ](https://developers.fathom.ai/faq.md)
-- [Fathom help: internal, external and impromptu meetings](https://help.fathom.video/en/articles/294208)
-- [Fathom help: how Fathom matches a call to a company](https://help.fathom.video/en/articles/13115841)
-- [Fathom pricing](https://www.fathom.ai/pricing)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

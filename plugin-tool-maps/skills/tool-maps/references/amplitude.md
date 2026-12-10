@@ -111,17 +111,5 @@ Record one of these in the status column:
 
 ## Sources
 
-- Claude connector listing: https://claude.com/marketplace/connectors/amplitude
-- Amplitude MCP server: https://amplitude.com/docs/api/content/amplitude-ai/amplitude-mcp
-- Amplitude MCP server (alternate pages): https://amplitude.com/docs/mcp and https://amplitude.com/docs/analytics/amplitude-mcp
-- Common Amplitude MCP tasks: https://amplitude.com/docs/api/content/amplitude-ai/amplitude-mcp/common-tasks
-- Account-level reporting: https://amplitude.com/docs/analytics/account-level-reporting
-- Plan your Accounts instrumentation: https://amplitude.com/docs/analytics/plan-your-accounts-instrumentation
-- HTTP V2 API: https://amplitude.com/docs/apis/analytics/http-v2
-- Group Identify API: https://amplitude.com/docs/apis/analytics/group-identify
-- Dashboard REST API: https://amplitude.com/docs/apis/analytics/dashboard-rest
-- Track sessions: https://amplitude.com/docs/data/sources/instrument-track-sessions
-- Helpful definitions: https://amplitude.com/docs/get-started/helpful-definitions
-- Set an event's activity status: https://www.amplitude.com/docs/data/change-event-activity-status
-- Time to Live: https://amplitude.com/docs/data/time-to-live
-- Third-party listing of the older tool names (used only to confirm the directory names existed): https://policylayer.com/policies/amplitude
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

@@ -123,10 +123,5 @@ Calendar does not set `last_engagement_direction`. A meeting has no direction. T
 
 ## Sources
 
-- [Claude connector directory: Google Calendar](https://claude.com/connectors/google-calendar)
-- [Google: Calendar MCP reference](https://developers.google.com/workspace/calendar/api/v3/reference/mcp)
-- [Google: list_events tool reference](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/list_events)
-- [Google: get_event tool reference](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/get_event)
-- [Google: search_events tool reference](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/search_events)
-- [Google: create_event tool reference](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/create_event)
-- [Google: suggest_time tool reference](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/suggest_time)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

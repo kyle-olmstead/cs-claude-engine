@@ -2,8 +2,8 @@
 
 > This copy ships with the script-free edition of the plugin. Paths under `src/` (other than
 > `src/schemas/`), `dbt/`, `scripts/` and `tests/`, and any command that runs them, belong to the
-> full repository at https://github.com/kyle-olmstead/cs-claude-engine. In Claude, ask for a playbook by name and the
-> matching skill runs it.
+> full repository, which this plugin's README links to. In Claude, ask for a playbook by name and
+> the matching skill runs it.
 
 > **In plain English.** The step-by-step for the first 30 days after an important customer turns red or loses its champion. It says what sets it off, how serious each case is, who does what by when, what the engine hands you (the diagnosis, the plan, the first email), and how the account exits the playbook. If you run a CS team, §2 (severity tiers) and §4 (timeline) are the parts to know by heart.
 
@@ -75,7 +75,7 @@ T+48h   Critical tier: first customer touch made (exec-to-exec).
 
 T+72h   High tier: first customer conversation held. Disambiguating question asked and answered.
         CSM updates the action with what was learned (log_outcome notes). If the RCA mechanism was wrong,
-        re-run the RCA with the new information (`--playbook PB-RET-01`).
+        re-run the RCA with the new information (playbook PB-RET-01).
 
 T+5d    Save plan approved by CS leader. Stakeholder asks in motion. Measurement tasks assigned for
         unmeasured value-story inputs.
@@ -120,7 +120,7 @@ draft_communication({ "account_id": "acc_01HZXK3V8Q", "type": "continuity", "rec
 
 ### 5.3 Re-running the RCA after new information
 
-Add the new facts to the Customer 360 feed (a new transcript signal, an updated champion status) and re-run with `--playbook PB-RET-01`. The orchestrator will see the open action and emit a `signal_update` that references it, so the history stays in one record.
+Add the new facts to the Customer 360 feed (a new transcript signal, an updated champion status) and re-run playbook PB-RET-01. The orchestrator will see the open action and emit a `signal_update` that references it, so the history stays in one record.
 
 ### 5.4 What the prompts are told (summary)
 

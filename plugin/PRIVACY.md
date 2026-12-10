@@ -34,4 +34,4 @@ You decide which connectors to connect and which accounts to analyze. You are re
 
 ## Changes and contact
 
-Changes to this page are recorded in the repository's history. For questions, open an issue at https://github.com/kyle-olmstead/cs-claude-engine/issues.
+Changes to this page are recorded in the repository's history. For questions, open an issue in the repository that the plugin's README links to.

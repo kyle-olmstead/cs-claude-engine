@@ -105,14 +105,5 @@ CSAT: `conversation_rating.rating` is an integer from 1 to 5. Use it as is.
 
 ## Sources
 
-- [Intercom MCP server guide](https://developers.intercom.com/docs/guides/mcp)
-- [Intercom connector in Claude's directory](https://claude.com/connectors/intercom)
-- [Conversation object (API v2.17)](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/conversations/conversation)
-- [Search conversations (API v2.17)](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/conversations/searchconversations)
-- [Conversation rating model (API 1.3)](https://developers.intercom.com/docs/references/1.3/rest-api/conversations/conversation-rating-model)
-- [Contact object (API v2.17)](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/contacts/contact)
-- [Retrieve companies (API v2.17)](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/companies/retrievecompany)
-- [Ticket object (API v2.17)](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/tickets/ticket)
-- [Tag object (API v2.17)](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/tags/tag)
-- [Customer satisfaction (CSAT) reporting](https://www.intercom.com/help/en/articles/10244420-customer-satisfaction-csat-reporting)
-- [Rate limiting](https://developers.intercom.com/docs/references/rest-api/errors/rate-limiting)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

@@ -12,7 +12,7 @@ Claude's directory lists three tools. Fireflies' help article for the connector 
 - `get_transcripts`: searches past meetings with filters. Fireflies' MCP reference says the list returns meeting ids, titles, dates, participants and summaries, without the sentences. Filters it documents: `fromDate` and `toDate` (YYYY-MM-DD), `participants` (array of emails), `organizers`, `keyword`, `limit` (max 50), `skip`. Which filters the directory tool accepts is (unconfirmed).
 - `get_transcript`: one meeting by `transcriptId`, with sentences, speaker names and start and end times. Whether it also returns `meeting_attendees` is (unconfirmed).
 
-Fireflies' MCP reference on docs.fireflies.ai lists a larger set with a `fireflies_` prefix, such as `fireflies_get_transcripts`, `fireflies_get_transcript`, `fireflies_get_summary` and `fireflies_fetch`. If the session shows those names, use them for the same steps.
+Fireflies' MCP reference on its docs site lists a larger set with a `fireflies_` prefix, such as `fireflies_get_transcripts`, `fireflies_get_transcript`, `fireflies_get_summary` and `fireflies_fetch`. If the session shows those names, use them for the same steps.
 
 Field names below follow Fireflies' GraphQL `Transcript` schema. The MCP tools return a compact format (`toon` by default), so a field may arrive under a slightly different label. Confirm in setup.
 
@@ -25,7 +25,7 @@ If `get_transcript` returns sentences without attendee emails, take the emails f
 A Fireflies meeting carries no CRM id. Tie it to the account by attendee email, in this order:
 
 1. An attendee email (`Transcript.meeting_attendees[].email`, or `Transcript.participants[]`) equals the email of a CRM contact on the account. Compare normalized emails (lower case, `+tag` removed), as `normalize_email` does.
-2. An attendee email domain equals the CRM company domain or a subdomain of it. Personal domains (gmail.com, outlook.com and similar) never match by domain. Only rule 1 can match them.
+2. An attendee email domain equals the CRM company domain or a subdomain of it. Personal domains (Gmail, Outlook and similar) never match by domain. Only rule 1 can match them.
 3. Nothing else. A title that names the account is not a match. Do not guess. Leave the call out, and if the CSM expects calls, say so under "What we could not see".
 
 **Internal staff.** An attendee is internal if the email domain is in the stack profile's `internal_domains`, or the email is in `Transcript.workspace_users` (teammates in the requester's Fireflies workspace), or the attendee is the recorder (`Transcript.user`). Do not treat `Transcript.fireflies_users` as internal. It lists anyone with a Fireflies account, and customers can have one. A meeting with no external attendee is internal and is skipped.
@@ -102,7 +102,7 @@ Record one of these in the status column:
 
 ## Limits and gotchas
 
-- **Who can see what.** Fireflies' help article says an API key reaches only your own meetings. The connector signs in as one user, so calls an AE or another CSM recorded may be missing unless they were shared. Whether a Fireflies admin sees team meetings through the connector is (unconfirmed). Say so in "What we could not see" when an account has no calls.
+- **Who can see what.** Fireflies' help article says a personal key reaches only your own meetings. The connector signs in as one user, so calls an AE or another CSM recorded may be missing unless they were shared. Whether a Fireflies admin sees team meetings through the connector is (unconfirmed). Say so in "What we could not see" when an account has no calls.
 - **Rate limits.** Free: 30 requests a minute and 500 a day. Pro: 60 a minute and 5,000 a day. Business and Enterprise: 60 a minute per paid seat, pooled, up to 1,200 and 2,400, with no daily cap. The daily quota resets at midnight UTC. A 40-account book at one list page and up to five transcripts per account is about 240 calls. Reuse a signal from the previous `customer_360.json` when the `call_id` is unchanged, and do not re-read that transcript.
 - **Page size.** `limit` is capped at 50. Page with `skip`.
 - **Storage.** The Free plan lists 400 minutes of storage per team. Pro lists 8,000 minutes per seat. Business and Enterprise list unlimited storage, and Enterprise offers custom retention. On Free, a 90-day window can come back short.
@@ -116,14 +116,5 @@ Record one of these in the status column:
 
 ## Sources
 
-- [Fireflies help: Fireflies MCP connectors for ChatGPT and Claude](https://fireflies-knowledge-base.help.usepylon.com/articles/8272956938-learn-about-the-fireflies-mcp-server-model-context-protocol)
-- [Fireflies docs: MCP configuration](https://docs.fireflies.ai/getting-started/mcp-configuration)
-- [Fireflies docs: MCP tools overview](https://docs.fireflies.ai/mcp-tools/overview)
-- [Fireflies docs: Transcript schema](https://docs.fireflies.ai/schema/transcript)
-- [Fireflies docs: Sentence schema](https://docs.fireflies.ai/schema/sentence)
-- [Fireflies docs: MeetingAttendee schema](https://docs.fireflies.ai/schema/meeting-attendee)
-- [Fireflies docs: Speaker schema](https://docs.fireflies.ai/schema/speaker)
-- [Fireflies docs: User schema](https://docs.fireflies.ai/schema/user)
-- [Fireflies docs: transcripts query](https://docs.fireflies.ai/graphql-api/query/transcripts)
-- [Fireflies docs: limits](https://docs.fireflies.ai/fundamentals/limits)
-- [Fireflies pricing](https://fireflies.ai/pricing)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

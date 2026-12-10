@@ -10,7 +10,7 @@ Nothing. The plugin has no server, no analytics and no telemetry. It contains re
 
 ## What the plugin reads, stores and writes
 
-Nothing by itself. The `cs-engine` plugin reads these documents to learn how to read each connected tool. What `cs-engine` then reads, stores and writes is described in [its privacy page](https://github.com/kyle-olmstead/cs-claude-engine/blob/main/plugin/PRIVACY.md).
+Nothing by itself. The `cs-engine` plugin reads these documents to learn how to read each connected tool. What `cs-engine` then reads, stores and writes is described in the privacy page of `cs-engine`.
 
 ## Who processes the data
 
@@ -18,4 +18,4 @@ Claude processes the data in your conversation under the terms and privacy polic
 
 ## Contact
 
-Open an issue at https://github.com/kyle-olmstead/cs-claude-engine/issues.
+Open an issue in the repository that the plugin's README links to.

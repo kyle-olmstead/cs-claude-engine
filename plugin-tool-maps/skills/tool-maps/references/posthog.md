@@ -119,18 +119,5 @@ Record one of these in the status column:
 
 ## Sources
 
-- Claude connector listing: https://claude.com/marketplace/connectors/posthog
-- Model Context Protocol (MCP): https://posthog.com/docs/model-context-protocol
-- PostHog MCP tools reference: https://posthog.com/docs/model-context-protocol/tools.md
-- Run SQL and manage views with MCP: https://posthog.com/docs/data-warehouse/run-sql-mcp
-- Use product analytics over PostHog MCP: https://posthog.com/docs/product-analytics/surfaces/mcp
-- Build insights with MCP: https://posthog.com/docs/product-analytics/build-insights-mcp
-- Group analytics: https://posthog.com/docs/product-analytics/group-analytics
-- PostHog system tables (events, persons, groups, sessions): https://posthog.com/docs/data-warehouse/sources/posthog
-- SQL: https://posthog.com/docs/sql
-- API queries (limits): https://posthog.com/docs/api/queries
-- Sessions: https://posthog.com/docs/data/sessions
-- Events: https://posthog.com/docs/data/events
-- Person properties: https://posthog.com/docs/data/user-properties
-- Trends: https://posthog.com/docs/product-analytics/trends/overview
-- Events data retention: https://posthog.com/docs/data/events-retention
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

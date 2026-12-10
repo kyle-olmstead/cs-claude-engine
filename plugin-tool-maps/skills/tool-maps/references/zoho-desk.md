@@ -29,7 +29,7 @@ What the connector does not expose, as far as the listing shows:
 Use the first rule that gives exactly one Zoho Desk account.
 
 1. **Zoho CRM link.** If the CRM is Zoho CRM, match `Account.zohoCRMAccount.id` to the CRM account ID.
-2. **Website domain.** Match the domain in `Account.website` to the CRM company's domain. Strip the protocol and `www.` first.
+2. **Website domain.** Match the domain in `Account.website` to the CRM company's domain. Strip the protocol and a leading `www` label first.
 3. **Exact name.** Match `Account.accountName` to the CRM name exactly. Use it only for a single exact match.
 
 Then fetch tickets in this order: a tickets-by-account tool if the server has one; `searchTickets` with the account ID if it accepts one; `getTicketsByContact` for each contact at the account. In every case keep only tickets whose `accountId` equals the matched account ID. Drop tickets where `isSpam`, `isTrashed`, or `isDeleted` is true.
@@ -106,19 +106,10 @@ CSAT (happiness rating; the Okay option can be turned off):
 - Zoho Desk charges API credits per call. Listing APIs return at most 50 records per request (default 10), and deep pagination costs more credits.
 - On Hold freezes the SLA timer. Tickets parked On Hold still count as open here.
 - Zoho treats ticket fields as dynamic because of field-level security. A field the signed-in agent cannot see may be missing.
-- Zoho runs separate data centers (for example desk.zoho.com, desk.zoho.eu, desk.zoho.in, desk.zoho.com.cn). The MCP server must point at the user's data center.
+- Zoho runs separate data centers (for example the US, EU, India and China ones). The MCP server must point at the user's data center.
 - Never call `createTicket`, `updateTicket`, `deleteTicket`, `sendReply`, or any other write tool. This map reads only.
 
 ## Sources
 
-- [Zoho Desk connector in Claude's directory](https://claude.com/connectors/zoho-desk)
-- [Zoho Desk connector tool listing](https://claude.com/marketplace/connectors/zoho-desk)
-- [Zoho MCP help documentation](https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation-29-9-2025)
-- [Zoho MCP: configuring tools and authorization](https://help.zoho.com/portal/en/kb/zohomcp/general/articles/zohomcp)
-- [Zoho Desk API documentation (endpoint index, account sample, pagination, credits)](https://desk.zoho.com/DeskAPIDocument)
-- [Zoho Desk webhook documentation (ticket, thread, and account payload fields)](https://desk.zoho.com.cn/support/WebhookDocument.do)
-- [Zoho Deluge: fetch related Desk records (ticket sample)](https://www.zoho.com/deluge/help/desk/fetch-related-records.html)
-- [Customize ticket status](https://help.zoho.com/portal/en/kb/desk/for-administrators/customization/articles/customizing-ticket-statuses)
-- [Using happiness ratings](https://help.zoho.com/portal/en/kb/desk/organization-settings/customer-happiness/articles/setting-up-customer-happiness-rating)
-- [Reporting on happiness ratings](https://help.zoho.com/portal/en/kb/desk/reports-and-dashboards/reports/articles/reporting-on-customer-happiness)
-- [Zoho community post naming the default priority values](https://help.zoho.com/portal/es/community/topic/priority-filter-in-the-help-centre-contains-only-default-values)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

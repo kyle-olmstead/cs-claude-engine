@@ -8,7 +8,7 @@ ZoomInfo supplies the current employer and title of the champion, executive spon
 
 Tool names come from Claude's directory. ZoomInfo's MCP docs name tools by display name ("Enrich Contacts"), not by id, so the pairing below is by name and each tool's parameters are (unconfirmed).
 
-- `enrich_contact`: "Enrich Contacts". Uses bulk data credits. Takes a name with company, an email address, or a ZoomInfo contact id. Returns title, department, management level, seniority, employment history, LinkedIn URL and the ZoomInfo contact id. ZoomInfo's pages disagree on the batch size: 10 per call (gtm.ai MCP docs) or 25 (docs.zoominfo.com MCP tools page and the API).
+- `enrich_contact`: "Enrich Contacts". Uses bulk data credits. Takes a name with company, an email address, or a ZoomInfo contact id. Returns title, department, management level, seniority, employment history, LinkedIn URL and the ZoomInfo contact id. ZoomInfo's pages disagree on the batch size: 10 per call (its GTM MCP docs) or 25 (its developer docs' MCP tools page and the API).
 - `search_contacts`: "Search Contacts". Free. Finds people by title, seniority, department and company. Used for the setup check.
 - `enrich_company`: "Enrich Companies". Uses bulk data credits. Used only for `account.employee_count` and `account.industry` when the CRM has none.
 - `search_companies`: "Search Companies". Free. Can confirm the account's ZoomInfo company id by domain.
@@ -101,7 +101,7 @@ Record one of these in the status column:
 
 - **Credits.** 1 bulk data credit per new contact or company record. A record enriched by anyone in the organization in the past 12 months is "under management" and re-enriches free, across MCP and ZoomInfo Copilot. The API page says no credit is charged on "No match" or an error. Each enrichment still counts against the customer's record limit. With at most three people per account, a 40-account book is about 120 credits in the first month, and later 30-day refreshes of the same people are free for a year.
 - **Approval.** Keep `enrich_contact` and `enrich_company` on approval. In `book-review`, show the number of new records first and ask once for the batch. Admins can cap each user's data and AI credits, and MCP respects those caps.
-- **Plan.** MCP needs a ZoomInfo license (GTM.ai self-serve or Enterprise) with bulk data credits. It cannot draw from recurring monthly credits. Admin-only seats cannot use MCP. Each user signs in with their own ZoomInfo login, and results follow that user's package entitlements, so some fields can be missing on lower tiers.
+- **Plan.** MCP needs a ZoomInfo license (GTM self-serve or Enterprise) with bulk data credits. It cannot draw from recurring monthly credits. Admin-only seats cannot use MCP. Each user signs in with their own ZoomInfo login, and results follow that user's package entitlements, so some fields can be missing on lower tiers.
 - **Batch size.** Batch 10 people per call until setup confirms that 25 works.
 - **Rate limits.** ZoomInfo documents API limits by package (5, 25 or 35 requests a second) but no MCP-specific limit. A book of 40 accounts stays far below either.
 - **Freshness.** A match is "no change seen", not proof the person is still there. A mismatch can be wrong for someone who joined the customer recently. Hence the activity check before `departed`, and the `validDate` check.
@@ -112,19 +112,5 @@ Record one of these in the status column:
 
 ## Sources
 
-- [ZoomInfo docs: MCP overview](https://docs.zoominfo.com/docs/zi-api-mcp-overview)
-- [ZoomInfo docs: available MCP tools](https://docs.zoominfo.com/docs/available-mcp-tools.md)
-- [ZoomInfo docs: connect to ZoomInfo MCP](https://docs.zoominfo.com/docs/connect-to-zoominfo-mcp.md)
-- [ZoomInfo GTM.ai docs: MCP tools](https://gtm.ai/docs/mcp/tools)
-- [ZoomInfo GTM.ai docs: Enrich Contacts](https://gtm.ai/docs/mcp/tools/enrich-contacts)
-- [ZoomInfo GTM.ai docs: Conversation Intelligence](https://gtm.ai/docs/mcp/tools/conversation-intelligence)
-- [ZoomInfo GTM.ai docs: credits and billing](https://gtm.ai/docs/mcp/credits)
-- [ZoomInfo GTM.ai docs: security and data](https://gtm.ai/docs/mcp/security)
-- [ZoomInfo API: Enrich Contacts](https://docs.zoominfo.com/reference/enrichinterface_enrichcontact.md)
-- [ZoomInfo API: Enrich Contacts (GTM.ai reference)](https://docs.gtm.ai/reference/enrichinterface_enrichcontact)
-- [ZoomInfo API: Enrich Companies](https://docs.zoominfo.com/reference/enrichinterface_enrichcompany.md)
-- [ZoomInfo docs: credit usage and limits](https://docs.zoominfo.com/docs/credit-usage-and-limits.md)
-- [ZoomInfo docs: rate limits](https://docs.zoominfo.com/docs/rate-limits.md)
-- [ZoomInfo: ZoomInfo MCP product page](https://www.zoominfo.com/solutions/zoominfo-mcp)
-- [ZoomInfo Pipeline: ZoomInfo MCP server](https://pipeline.zoominfo.com/operations/zoominfo-mcp-server)
-- [ZoomInfo Pipeline: MCP server for CRM enrichment](https://pipeline.zoominfo.com/operations/mcp-server-for-crm-enrichment)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

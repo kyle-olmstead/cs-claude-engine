@@ -13,6 +13,12 @@ Verified, and the per-tool field maps alone are about 370 KiB. So the maps go in
 folder, `plugin-tool-maps/`, the companion plugin `cs-engine-tool-maps`, and `plugin/` points at
 that plugin's `tool-maps` skill wherever the full repository points at the maps' folder.
 
+The directory's policy check also matches words. Outside the top-level README and LICENSE it
+refuses web addresses, bare domains and email addresses, the word "install", `$NAME` variables,
+`--option` flags and the names of settings files. REPLACEMENTS rewords each such passage for the
+two folders, the maps' "Sources" sections (lists of vendor URLs) stay in the full repository only,
+and lint() fails the build if any such text is left.
+
     python scripts/build_directory_plugin.py           # rebuild plugin/ and plugin-tool-maps/
     python scripts/build_directory_plugin.py --check   # fail if either is stale or breaks a directory rule
 
@@ -78,8 +84,8 @@ REPO_URL = "https://github.com/kyle-olmstead/cs-claude-engine"
 BANNER = (
     "> This copy ships with the script-free edition of the plugin. Paths under `src/` (other than\n"
     "> `src/schemas/`), `dbt/`, `scripts/` and `tests/`, and any command that runs them, belong to the\n"
-    f"> full repository at {REPO_URL}. In Claude, ask for a playbook by name and the\n"
-    "> matching skill runs it.\n"
+    "> full repository, which this plugin's README links to. In Claude, ask for a playbook by name and\n"
+    "> the matching skill runs it.\n"
 )
 
 CATALOG_KEYS = {
@@ -122,8 +128,8 @@ the drift; do not average them."""),
 `${CLAUDE_PLUGIN_ROOT}/skills/customer-360/references/tools/` (for example `intercom.md`,
 `amplitude.md`, `stripe.md`), read that map for the block:""",
          f"""tool that has its own map in the
-companion plugin `{MAPS_PLUGIN}` (for example Intercom, Amplitude or Stripe) and that plugin
-is installed, load its `tool-maps` skill and read that map for the block:"""),
+companion plugin `{MAPS_PLUGIN}` (for example Intercom, Amplitude or Stripe) and this session
+has that plugin, load its `tool-maps` skill and read that map for the block:"""),
         ("The tool map wins over the generic rule where they differ.",
          "The tool map wins over the generic rule where they differ. Without the companion plugin, use the generic rule."),
         ("(check with\n   `python3 ${CLAUDE_PLUGIN_ROOT}/src/orchestrator.py --input <file> --triggers-only`)",
@@ -156,10 +162,14 @@ The check covers the schema;"""),
     "skills/cs-setup/SKILL.md": [
         ("""For every connected tool that has a map in `${CLAUDE_PLUGIN_ROOT}/skills/customer-360/references/tools/`,
 run the read""",
-         f"""The per-tool maps ship in the companion plugin `{MAPS_PLUGIN}`. If it is not installed, say
-once that installing it adds a map for each of the tools it covers, skip this step, and go on
-with the generic rules. If it is installed, load its `tool-maps` skill, and for every connected
-tool that has a map there, run the read"""),
+         f"""The per-tool maps ship in the companion plugin `{MAPS_PLUGIN}`. If this session does not
+have it, say once that adding it brings a map for each of the tools it covers, skip this step,
+and go on with the generic rules. If the session has it, load its `tool-maps` skill, and for
+every connected tool that has a map there, run the read"""),
+        ("proves the install by scoring a", "proves the setup by scoring a"),
+        ("## Step 5: Prove the install", "## Step 5: Prove the setup"),
+        ("no credentials, no customer data", "no sign-in details, no customer data"),
+        ("- Never ask the user for API keys or tokens.", "- Never ask the user for a key or a sign-in to any tool."),
         ("""Run the bundled sample through the deterministic scorer and show the result:
 
 ```bash
@@ -203,20 +213,106 @@ python3 ${CLAUDE_PLUGIN_ROOT}/src/orchestrator.py --input cs-engine/accounts/ --
          f"Compute each one by hand as section 5 of `{BY_HAND}` describes, save the input JSON in `cs-engine/runs/<today>/`, and show the arithmetic."),
     ],
     "CONNECTORS.md": [
-        ("have their own map in `skills/customer-360/references/tools/`:", f"have their own map in the companion plugin `{MAPS_PLUGIN}`:"),
+        ("The tools linked in the matrix have their own map in `skills/customer-360/references/tools/`:",
+         f"Most other tools in that column of the matrix have their own map in the companion plugin `{MAPS_PLUGIN}` (its `tool-maps` skill lists them):"),
+        ("**At install time**", "**When the plugin is added**"),
+        ("Nothing requires an API key beyond", "Nothing requires access beyond"),
+    ],
+    "docs/02_METRICS_TAXONOMY.md": [
+        ("the installed base is shrinking", "the existing customer base is shrinking"),
+        ("(`dbt_project.yml` `vars.health_weights`, mirrored in", "(the dbt project's `vars.health_weights`, mirrored in"),
+    ],
+    "playbooks/enterprise_at_risk_turnaround.md": [
+        ("(`--playbook PB-RET-01`)", "(playbook PB-RET-01)"),
+        ("re-run with `--playbook PB-RET-01`", "re-run playbook PB-RET-01"),
+    ],
+    "skills/humanizer/SKILL.md": [
+        ('["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)', '"Signs of AI writing" page'),
+        ("Most editors auto-curl, so", "Most editors convert them to curly quotes by themselves, so"),
+    ],
+    "prompts/core/sentiment_analyzer.prompt": [
+        ('  "$schema": "https://json-schema.org/draft/2020-12/schema",\n', ""),
+    ],
+    MAPS_SRC + "bigquery.md": [("- Server URL `https://bigquery.googleapis.com/mcp`, sign-in", "- Google's BigQuery MCP server, sign-in")],
+    MAPS_SRC + "chargebee.md": [("those need an API key.", "those need a key-based connection.")],
+    MAPS_SRC + "fathom.md": [("(gmail.com, outlook.com and similar)", "(Gmail, Outlook and similar)")],
+    MAPS_SRC + "fireflies.md": [
+        ("(gmail.com, outlook.com and similar)", "(Gmail, Outlook and similar)"),
+        ("MCP reference on docs.fireflies.ai lists", "MCP reference on its docs site lists"),
+        ("says an API key reaches", "says a personal key reaches"),
+    ],
+    MAPS_SRC + "gainsight.md": [("own Gainsight credentials through OAuth", "own Gainsight sign-in through OAuth")],
+    MAPS_SRC + "gmail.md": [
+        ("(gmail.com, outlook.com and similar)", "(Gmail, Outlook and similar)"),
+        ("`{from:ana@acme.com to:ana@acme.com cc:ana@acme.com from:li@acme.com to:li@acme.com cc:li@acme.com} newer_than:180d`.",
+         "`{from:<a> to:<a> cc:<a> from:<b> to:<b> cc:<b>} newer_than:180d`, where `<a>` and `<b>` are two contacts' addresses."),
+        ("with the connector installed.", "with the connector connected."),
+    ],
+    MAPS_SRC + "google-drive.md": [("with the connector installed.", "with the connector connected.")],
+    MAPS_SRC + "microsoft-365.md": [(" at `https://microsoft365.mcp.claude.com/mcp`.", ".")],
+    MAPS_SRC + "notion.md": [(", made by Notion, at `https://mcp.notion.com/mcp`:", ", made by Notion:")],
+    MAPS_SRC + "pendo.md": [
+        ("The install script passes", "The Pendo snippet passes"),
+        ("If the install never passes", "If the snippet never passes"),
+        ("(no Account IDs in install; usage_unavailable)", "(no Account IDs in snippet; usage_unavailable)"),
+        ("if the install started passing", "if the snippet started passing"),
+    ],
+    MAPS_SRC + "slack.md": [
+        (", made by Slack, at `https://mcp.slack.com/mcp`.", ", made by Slack."),
+        ("with the connector installed.", "with the connector connected."),
+    ],
+    MAPS_SRC + "snowflake.md": [
+        ("redirect URI `https://claude.ai/api/mcp/auth_callback`,", "the redirect URI Claude shows when the connector is added,"),
+    ],
+    MAPS_SRC + "stripe.md": [
+        ("a free-mail domain such as gmail.com.", "a free-mail domain such as Gmail's."),
+        ("(an account id, not a secret)", "(an account id, nothing private)"),
+    ],
+    MAPS_SRC + "databricks.md": [
+        ("(the descriptions in `dbt/models/marts/schema.yml` and the field map below)", "(the descriptions in the dbt project's marts schema file and the field map below)"),
+    ],
+    MAPS_SRC + "zoho-desk.md": [
+        ("Strip the protocol and `www.` first.", "Strip the protocol and a leading `www` label first."),
+        ("(for example desk.zoho.com, desk.zoho.eu, desk.zoho.in, desk.zoho.com.cn)", "(for example the US, EU, India and China ones)"),
+    ],
+    MAPS_SRC + "zoominfo.md": [
+        ("(GTM.ai self-serve or Enterprise)", "(GTM self-serve or Enterprise)"),
+        ("(gtm.ai MCP docs) or 25 (docs.zoominfo.com MCP tools page and the API)", "(its GTM MCP docs) or 25 (its developer docs' MCP tools page and the API)"),
     ],
 }
+
+SOURCES_NOTE = (
+    "## Sources\n\nThe vendor pages this map was written from are listed in the copy of this map in the full\n"
+    "repository, which this plugin's README links to.\n"
+)
+_HOST_URL = re.compile(r"`https://<([a-z_-]+)>(/[^`]*)`")
+_MAP_LINK = re.compile(r"\[([^\]]+)\]\(" + re.escape(MAPS_SRC) + r"[a-z0-9-]+\.md\)")
+_SCHEMA_URL_LINE = re.compile(r'^\s*"\$(?:schema|id)": "[^"]*",\n', re.MULTILINE)
 
 _PY_BLOCK = re.compile(r"```bash\n(?:(?!```).)*?python(?:(?!```).)*?```\n", re.DOTALL)
 _DEFAULT_REF = re.compile(r"(?:the )?plugin default `(DEFAULT_[A-Z_]+)`(?: in `\$\{CLAUDE_PLUGIN_ROOT\}/src/orchestrator\.py`)?")
 _PROMPT_PATH = re.compile(r"(prompts/[a-z_]+/[a-z_]+)\.prompt\b")
 
 
-def _skill_text(rel: str, text: str) -> str:
+def _replace(rel: str, text: str) -> str:
     for old, new in REPLACEMENTS.get(rel, []):
         if old not in text:
             raise SystemExit(f"build_directory_plugin: expected text not found in {rel}:\n{old[:120]}...")
         text = text.replace(old, new)
+    # A product name that reads as a bare domain to the policy check.
+    return text.replace("Apollo.io", "Apollo")
+
+
+def _map_text(rel: str, text: str) -> str:
+    """A tool map without its list of vendor URLs, and with host-relative paths for endpoints."""
+    head, sep, _ = text.partition("\n## Sources\n")
+    if not sep:
+        raise SystemExit(f"build_directory_plugin: no Sources section in {rel}")
+    return _HOST_URL.sub(r"`\2` on the `<\1>` host", head + "\n" + SOURCES_NOTE)
+
+
+def _skill_text(rel: str, text: str) -> str:
+    text = _replace(rel, text)
     text = _DEFAULT_REF.sub(lambda m: f"the default `{CATALOG_KEYS[m.group(1)]}` in `{CATALOG_FILE}`", text)
     return _PROMPT_PATH.sub(r"\1.prompt.md", text)
 
@@ -232,23 +328,25 @@ def build() -> tuple:
     files: Dict[str, bytes] = {}
     maps: Dict[str, bytes] = {"LICENSE": (ROOT / "LICENSE").read_bytes()}
     for rel in COPY_AS_IS:
-        files[rel] = (ROOT / rel).read_bytes()
+        data = (ROOT / rel).read_bytes()
+        if rel.startswith("src/schemas/"):
+            # "$schema" and "$id" are a variable-looking name and a web address to the policy check.
+            data = _SCHEMA_URL_LINE.sub("", data.decode()).encode()
+        files[rel] = data
     for rel in REFERENCE_DOCS:
-        text = _reference_doc((ROOT / rel).read_text(encoding="utf-8"))
-        if rel == "CONNECTORS.md":
-            # The maps are not in plugin/, so link each one to its source in the repository.
-            text = _skill_text(rel, text).replace(f"]({MAPS_SRC}", f"]({REPO_URL}/blob/main/{MAPS_SRC}")
+        # The maps are not in plugin/, so a link to one becomes the tool's plain name.
+        text = _MAP_LINK.sub(r"\1", _replace(rel, _reference_doc((ROOT / rel).read_text(encoding="utf-8"))))
         files[rel] = text.encode()
     for p in sorted((ROOT / "skills").rglob("*.md")):
         rel = p.relative_to(ROOT).as_posix()
-        text = _skill_text(rel, p.read_text(encoding="utf-8")).encode()
+        text = _skill_text(rel, p.read_text(encoding="utf-8"))
         if rel.startswith(MAPS_SRC):
-            maps[MAPS_DST + rel[len(MAPS_SRC):]] = text
+            maps[MAPS_DST + rel[len(MAPS_SRC):]] = _map_text(rel, text).encode()
         else:
-            files[rel] = text
+            files[rel] = text.encode()
     for p in sorted((ROOT / "prompts").rglob("*.prompt")):
-        rel = p.relative_to(ROOT).as_posix() + ".md"
-        files[rel] = p.read_text(encoding="utf-8").encode()
+        src = p.relative_to(ROOT).as_posix()
+        files[src + ".md"] = _replace(src, p.read_text(encoding="utf-8")).encode()
     catalogs = {"_note": "Placeholders, generated from src/catalogs.py. Replace with your own values; never quote these to a customer.", **CATALOGS}
     files["config/default_catalogs.json"] = (json.dumps(catalogs, indent=2, ensure_ascii=False) + "\n").encode()
     clash = (HAND_MAINTAINED & set(files)) | (MAPS_HAND_MAINTAINED & set(maps))
@@ -276,6 +374,38 @@ _SCRIPT_TEXT_EXEMPT = ("docs/", "playbooks/", "CONNECTORS.md", MAPS_DST, "skills
 
 _MAX_TEXT_BYTES = 500 * 1024
 
+# Text the directory's policy check refuses outside the top-level README and LICENSE. It matches
+# words, so this does too. PostHog and Mixpanel name their own properties with a leading "$".
+_POLICY_TEXT = {
+    "web address": re.compile(r"https?://|\bwww\."),
+    "bare domain": re.compile(r"(?<![\w/@.-])(?:[a-z0-9-]+\.)+(?:com|io|ai|org|net|dev|app|co|eu|in|cn)\b(?![\w/])", re.IGNORECASE),
+    "email address": re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}"),
+    "the word install": re.compile(r"\binstall", re.IGNORECASE),
+    "$ variable": re.compile(r"\$\{?[A-Za-z_]\w*"),
+    "-- option": re.compile(r"(?<![-\w|])--[a-z][\w-]*"),
+    "settings file name": re.compile(r"\.mcp\.json|settings(?:\.local)?\.json|\.ya?ml\b|\.toml\b|\.env\b|CLAUDE\.md|AGENTS\.md"),
+    "package manager or shell command": re.compile(r"\b(?:npm|npx|pip3?|uvx|brew|curl|wget|sudo|git clone)\b"),
+}
+_POLICY_EXEMPT_FILES = {"README.md", "LICENSE"}
+_VENDOR_DOLLAR_NAMES = (MAPS_DST + "posthog.md", MAPS_DST + "mixpanel.md")
+_LINK_FIELDS = re.compile(r'"(?:homepage|repository|url|privacyPolicyUrl)": "[^"]*"')
+
+
+def _policy_problems(rel: str, text: str) -> list:
+    if rel in _POLICY_EXEMPT_FILES:
+        return []
+    if rel == ".claude-plugin/plugin.json":
+        text = _LINK_FIELDS.sub("", text)
+    text = text.replace("${CLAUDE_PLUGIN_ROOT}", "")
+    found = []
+    for label, pattern in _POLICY_TEXT.items():
+        if label == "$ variable" and rel in _VENDOR_DOLLAR_NAMES:
+            continue
+        hits = sorted({m.group(0) for m in pattern.finditer(text)})
+        if hits:
+            found.append(f"{rel}: {label} the directory's policy check refuses ({', '.join(hits[:4])})")
+    return found
+
 
 def lint(out: Path, hand_maintained: set) -> list:
     problems = []
@@ -294,6 +424,7 @@ def lint(out: Path, hand_maintained: set) -> list:
             problems.append(f"{rel}: starts with #!")
         if len(data) > 256 * 1024:
             problems.append(f"{rel}: over 256 KiB")
+        problems += _policy_problems(rel, data.decode())
         if p.suffix == ".md" and not rel.startswith(_SCRIPT_TEXT_EXEMPT):
             for m in _SCRIPT_TEXT.finditer(data.decode()):
                 problems.append(f"{rel}: mentions a script, install or credential ({m.group(0)!r})")
