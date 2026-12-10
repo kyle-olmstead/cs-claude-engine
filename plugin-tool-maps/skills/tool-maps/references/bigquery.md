@@ -22,7 +22,7 @@ Read-only behavior. Google's tool reference says `execute_sql` accepts only `SEL
 
 Other facts that matter:
 
-- Server URL `https://bigquery.googleapis.com/mcp`, sign-in with Google OAuth. The user needs MCP Tool User (`roles/mcp.toolUser`) and BigQuery Job User (`roles/bigquery.jobUser`) on the project, and BigQuery Data Viewer (`roles/bigquery.dataViewer`). BigQuery lets Data Viewer be granted on one dataset instead of the whole project.
+- Google's BigQuery MCP server, sign-in with Google OAuth. The user needs MCP Tool User (`roles/mcp.toolUser`) and BigQuery Job User (`roles/bigquery.jobUser`) on the project, and BigQuery Data Viewer (`roles/bigquery.dataViewer`). BigQuery lets Data Viewer be granted on one dataset instead of the whole project.
 - Query costs bill to the project named in the call. Every query the tool runs carries the label `goog-mcp-server: true`, so the customer can find the engine's jobs in job history.
 - The marts hold one row per account per day and one row per segment per month. They carry no ticket list, invoice list, stakeholder list or per-feature events. `support.open_tickets`, `usage.core_features_used`, `usage.fading_features`, `relationship.stakeholders` and similar lists still come from their own connectors.
 - The marts are built by the customer's data team with dbt, nightly. The engine only reads them.
@@ -227,10 +227,5 @@ The schema's `benchmarks` object takes free keys, so it has no paths for the tab
 
 ## Sources
 
-- Claude connector listing: https://claude.com/marketplace/connectors/bigquery
-- BigQuery MCP tools overview: https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_overview
-- BigQuery MCP reference: https://docs.cloud.google.com/bigquery/docs/reference/mcp
-- Use the BigQuery MCP server (roles, `execute_sql_readonly`, limits): https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp
-- Create custom query quotas: https://docs.cloud.google.com/bigquery/cost-controls
-- Estimate and control costs (maximum bytes billed, `LIMIT`, dry run): https://docs.cloud.google.com/bigquery/docs/best-practices-costs
-- Control access to resources with IAM (dataset-level roles): https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

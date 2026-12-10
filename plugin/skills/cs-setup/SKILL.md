@@ -7,7 +7,7 @@ description: >
   profile exists yet. It inventories the connectors in the user's Claude account, assigns each to
   a category the engine needs (CRM, support desk, conversation intelligence, survey, product
   analytics, warehouse, billing, enrichment, chat, email, calendar, documents), confirms the
-  mapping with the user, saves it as the stack profile, and proves the install by scoring a
+  mapping with the user, saves it as the stack profile, and proves the setup by scoring a
   sample account.
 metadata:
   version: "1.3.0"
@@ -62,10 +62,10 @@ and suggest connecting one before continuing.
 
 ## Step 2b: Check each mapped tool
 
-The per-tool maps ship in the companion plugin `cs-engine-tool-maps`. If it is not installed, say
-once that installing it adds a map for each of the tools it covers, skip this step, and go on
-with the generic rules. If it is installed, load its `tool-maps` skill, and for every connected
-tool that has a map there, run the read described under that map's "Setup check" and record the result in the stack
+The per-tool maps ship in the companion plugin `cs-engine-tool-maps`. If this session does not
+have it, say once that adding it brings a map for each of the tools it covers, skip this step,
+and go on with the generic rules. If the session has it, load its `tool-maps` skill, and for
+every connected tool that has a map there, run the read described under that map's "Setup check" and record the result in the stack
 profile's status column using the wording the map gives (for example
 `connected (mapped; confirmed)` or `connected (mapped; CSAT not on this plan)`). These maps were
 written from vendor documentation; the check is what confirms them in this workspace. For chat,
@@ -107,10 +107,10 @@ segment_map: { "<crm value>": "enterprise", ... }
 ```
 
 If memory tools are available, also save a two-line summary under `/areas/cs-claude-engine-stack.md`
-(category → connector only; no credentials, no customer data) so a new conversation can skip
+(category → connector only; no sign-in details, no customer data) so a new conversation can skip
 re-discovery.
 
-## Step 5: Prove the install
+## Step 5: Prove the setup
 
 Read `${CLAUDE_PLUGIN_ROOT}/examples/sample_customer_360.json` and explain the health score
 from its `health.components`. Present it the way
@@ -126,7 +126,7 @@ with:
 
 ## Rules
 
-- Never ask the user for API keys or tokens. The connectors are already authorized in Claude.
+- Never ask the user for a key or a sign-in to any tool. The connectors are already authorized in Claude.
 - Never store customer data in the stack profile: it describes tools, not accounts.
 - If a connector is present but its tools fail (auth expired, scope missing), record it as
   `connected (failing: <reason>)` and continue; do not abort setup.

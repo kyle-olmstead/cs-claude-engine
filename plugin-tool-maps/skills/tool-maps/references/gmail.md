@@ -6,7 +6,7 @@ Gmail supplies relationship recency and direction from the connected user's mail
 
 ## What the connector exposes
 
-The tool names below were seen in a live Claude session with the connector installed. Claude's directory lists 29 tools for this connector. Google's own reference marks the server as Developer Preview. This map relies on four tools.
+The tool names below were seen in a live Claude session with the connector connected. Claude's directory lists 29 tools for this connector. Google's own reference marks the server as Developer Preview. This map relies on four tools.
 
 - `search_threads`: threads matching a Gmail query. Inputs: `query` (Gmail search syntax), `pageSize` (default 20, max 50), `pageToken`, `view`, `includeTrash`. With `view` set to `THREAD_VIEW_METADATA_ONLY`, each message carries `id`, `sender`, `to_recipients`, `cc_recipients`, `bcc_recipients`, `date` and `label_ids`, with no subject or body. Google's reference spells these in camel case (`toRecipients`, `ccRecipients`, `labelIds`). The live tool warns that each thread's preview holds only about the 5 oldest messages, with no truncation marker. Never take recency from search results alone.
 - `get_thread`: one thread by `threadId` with all its messages. `messageFormat` `METADATA_ONLY` returns the same metadata fields as above. `PLAIN_TEXT` adds `plaintext_body`. Drafts are left out.
@@ -36,14 +36,14 @@ Never call `send_message`, `reply` or `forward`. They send mail. Also never call
 Normalize every address first: lower case, `+tag` removed, as `normalize_email` in `src/tools/clay_crm_enrichment.py` does. Then use these rules.
 
 1. **Contact email.** A message belongs to a stakeholder when the contact's CRM email equals the message's `sender`, or the user sent the message (`SENT` in `label_ids`) and the contact is in `to_recipients` or `cc_recipients`. This is the only rule for stakeholder fields.
-2. **Account domain.** A thread with an external participant on the CRM company's domain, or a subdomain of it, belongs to the account for sentiment only. It never creates a stakeholder. Free mail domains (gmail.com, outlook.com and similar) never match by domain.
+2. **Account domain.** A thread with an external participant on the CRM company's domain, or a subdomain of it, belongs to the account for sentiment only. It never creates a stakeholder. Free mail domains (Gmail, Outlook and similar) never match by domain.
 3. **Nothing else.** A subject that names the account is not a match. Do not guess. If no CRM contact on the account has an email address, leave the mail fields alone and say so under "What we could not see".
 
 **Internal people.** An address on a domain in the stack profile's `internal_domains` is ours. A thread with no external participant is skipped. The connected user's own address is the `sender` of any message labeled `SENT`.
 
 **Several accounts on one thread.** Count the thread for each account whose contacts appear on it. Do not run sentiment on it.
 
-**Pull pattern.** For one account, call `search_threads` with `view` `THREAD_VIEW_METADATA_ONLY`, `pageSize` 50, and a query that groups the contact addresses with the window, for example `{from:ana@acme.com to:ana@acme.com cc:ana@acme.com from:li@acme.com to:li@acme.com cc:li@acme.com} newer_than:180d`. Put about ten contacts in one query; whether Gmail accepts longer queries is (unconfirmed). Then call `get_thread` with `METADATA_ONLY` on each thread, up to 25 threads per account. Whether results come newest first is (unconfirmed); sort by `date` yourself.
+**Pull pattern.** For one account, call `search_threads` with `view` `THREAD_VIEW_METADATA_ONLY`, `pageSize` 50, and a query that groups the contact addresses with the window, for example `{from:<a> to:<a> cc:<a> from:<b> to:<b> cc:<b>} newer_than:180d`, where `<a>` and `<b>` are two contacts' addresses. Put about ten contacts in one query; whether Gmail accepts longer queries is (unconfirmed). Then call `get_thread` with `METADATA_ONLY` on each thread, up to 25 threads per account. Whether results come newest first is (unconfirmed); sort by `date` yourself.
 
 ## Setup check
 
@@ -123,12 +123,5 @@ The scorer counts `two_way`, `inbound` and `null` toward multithreading depth, n
 
 ## Sources
 
-- [Claude connector directory: Gmail](https://claude.com/connectors/gmail)
-- [Google: Configure the Gmail MCP server](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server)
-- [Google: Gmail MCP reference](https://developers.google.com/workspace/gmail/api/reference/mcp)
-- [Google: search_threads tool reference](https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/search_threads)
-- [Google: create_draft tool reference](https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/create_draft)
-- [Gmail API: users.messages resource](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages)
-- [Gmail API: Manage labels (system labels such as SENT)](https://developers.google.com/workspace/gmail/api/guides/labels)
-- [Gmail Help: Search operators](https://support.google.com/mail/answer/7190)
-- Tool descriptions for `search_threads`, `get_thread`, `get_message` and `create_draft` as shown in a live Claude session on 2026-10-20.
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

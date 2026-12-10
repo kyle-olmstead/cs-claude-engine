@@ -6,7 +6,7 @@ Databricks serves the engine's two dbt marts through Genie. `mart_customer_healt
 
 ## What the connector exposes
 
-Claude's directory lists five tools. They match Databricks' Genie One MCP server (`https://<workspace-hostname>/ai-gateway/mcp-services/system.ai.genie_one_mcp`, OAuth with the `ai-gateway` scope).
+Claude's directory lists five tools. They match Databricks' Genie One MCP server (`/ai-gateway/mcp-services/system.ai.genie_one_mcp` on the `<workspace-hostname>` host, OAuth with the `ai-gateway` scope).
 
 - `genie_ask`: asks Genie a plain-language data question and starts a response. Returns `conversation_id`, `response_id` and `status`. Passing a `conversation_id` continues that conversation.
 - `view_ask`: the same question, opened as an interactive view. Databricks offers it "instead of `genie_ask` to MCP Apps clients, and preferred when available". Use whichever of the two the session offers. The rows still come from `genie_get_query_result`.
@@ -20,12 +20,12 @@ What this means for the engine:
 - **Generated SQL.** Databricks' Conversation API returns the generated query statement with each answer, and agent editors can see it. The MCP page does not say whether `genie_poll_response` or `genie_get_query_result` carry the SQL text (confirm in setup). If the session shows no SQL, the engine checks the sources, columns and row counts only.
 - **Warehouse.** A `warehouse_id` in the `_meta` parameters of `genie_ask` or `view_ask` runs the query on that SQL warehouse. Setup records the warehouse id.
 - **Read-only.** Genie writes and runs `SELECT` queries. Unity Catalog permissions always apply. The engine never sends DDL or DML.
-- **Other servers.** Databricks also documents a Genie Agent MCP server for one agent at `https://<workspace-hostname>/api/2.0/mcp/genie/{genie_space_id}` (read-only, no conversation history). Its tool names are not documented and it is not the directory connector, so this map does not use it. The old Beta endpoint `https://<workspace-hostname>/api/2.0/mcp/genie` is deprecated and sunsets on October 31, 2026.
+- **Other servers.** Databricks also documents a Genie Agent MCP server for one agent at `/api/2.0/mcp/genie/{genie_space_id}` on the `<workspace-hostname>` host (read-only, no conversation history). Its tool names are not documented and it is not the directory connector, so this map does not use it. The old Beta endpoint `/api/2.0/mcp/genie` on the `<workspace-hostname>` host is deprecated and sunsets on October 31, 2026.
 
 One-time setup by the customer's data team. The engine never runs any of it.
 
 1. **Create a Genie Agent** titled `CS Engine marts`, on a pro or serverless SQL warehouse. Description: "Read-only answers for the cs-claude-engine plugin from its two dbt marts."
-2. **Data.** Add exactly two tables: `{catalog}.{schema}.mart_customer_health_daily` and `{catalog}.{schema}.mart_retention_nrr_grr`. Define no join between them. Write column comments in Unity Catalog (the descriptions in `dbt/models/marts/schema.yml` and the field map below) so Genie sees them.
+2. **Data.** Add exactly two tables: `{catalog}.{schema}.mart_customer_health_daily` and `{catalog}.{schema}.mart_retention_nrr_grr`. Define no join between them. Write column comments in Unity Catalog (the descriptions in the dbt project's marts schema file and the field map below) so Genie sees them.
 3. **General instructions** (one text block):
 
 ```text
@@ -277,7 +277,7 @@ The schema's `benchmarks` object takes free keys, so it has no paths for the tab
 - **Routing is the weak point.** Genie One may answer from another Genie Agent, a dashboard or a metric view that looks similar. Check the sources on every answer. If routing keeps failing, the data team can expose the one agent through the Genie Agent MCP server as a separate custom connector; that path is outside this map.
 - **Answers are generated.** The same question can produce different SQL on different days. Check every result as the field map says.
 - **Agent limits.** Up to 50 tables, views or metric views per agent; 100 instructions (each example query and the general instructions block count as one); 200 knowledge store snippets.
-- **Endpoint sunset.** A connector still pointed at `https://<workspace-hostname>/api/2.0/mcp/genie` stops working on October 31, 2026. Move it to the Genie One MCP URL.
+- **Endpoint sunset.** A connector still pointed at `/api/2.0/mcp/genie` on the `<workspace-hostname>` host stops working on October 31, 2026. Move it to the Genie One MCP URL.
 - **Permissions.** On-behalf-of OAuth means Genie sees what the signed-in user can see in Unity Catalog. The user needs `SELECT` on both marts and CAN USE on the warehouse.
 - **Freshness.** The marts build nightly. The health mart's latest `as_of_date` is the latest ARR snapshot day, usually yesterday, and the last 3 days are recomputed on each run.
 - **Day counters age.** `days_to_renewal`, `days_since_last_login` and `days_since_last_csm_touch` are as of `as_of_date`, hence the `d` adjustment. It can move the engine's score a few tenths away from `health.mart_score`.
@@ -285,13 +285,5 @@ The schema's `benchmarks` object takes free keys, so it has no paths for the tab
 
 ## Sources
 
-- Claude connector listing: https://claude.com/marketplace/connectors/databricks
-- Genie One MCP server: https://docs.databricks.com/aws/en/agents/mcp/genie-mcp
-- Genie Agent MCP server (single agent): https://docs.databricks.com/aws/en/agents/mcp-tools/genie-agent
-- Genie One: https://docs.databricks.com/aws/en/genie-one
-- Genie One chat (routing, workspace instructions file): https://docs.databricks.com/genie-one/chat
-- Create and manage a Genie Agent: https://docs.databricks.com/aws/en/genie-agents/set-up
-- Tune Genie Agent quality (instructions, example SQL, parameters, limits): https://docs.databricks.com/aws/en/genie-agents/tune-quality
-- Genie Conversation API (5,000 rows, five questions per minute, polling): https://learn.microsoft.com/azure/databricks/genie/conversation-api
-- Get message attachment query result (`statement_response`, `data_array`): https://docs.databricks.com/api/genie/v1/genie-get-message-attachment-query-result.md
-- QUALIFY clause: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-qualify
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

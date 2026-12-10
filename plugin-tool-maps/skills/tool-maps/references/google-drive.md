@@ -6,7 +6,7 @@ Google Drive supplies what the team wrote down about an account: kickoff notes a
 
 ## What the connector exposes
 
-The tool names below were seen in a live Claude session with the connector installed. Claude's directory lists the same 11 tools, made by Google. Google's Drive MCP reference marks the server as Developer Preview. This map relies on four tools.
+The tool names below were seen in a live Claude session with the connector connected. Claude's directory lists the same 11 tools, made by Google. Google's Drive MCP reference marks the server as Developer Preview. This map relies on four tools.
 
 - `search_files`: files matching a structured `query`. Terms: `title`, `fullText`, `mimeType`, `modifiedTime`, `createdTime`, `viewedByMeTime`, `parentId`, `owner`, `sharedWithMe`, `starred`, combined with `and`, `or`, `not`. Inputs also include `pageSize`, `pageToken`, `excludeContentSnippets`. Each `File` carries `id`, `title`, `parentId`, `mimeType`, `description`, `viewUrl`, `createdTime`, `modifiedTime`, `owner` (one email) and an optional `contentSnippet`.
 - `get_file_metadata`: one file's metadata by `fileId`. Used to re-check a date.
@@ -99,9 +99,5 @@ Record one of these in the stack profile's status column:
 
 ## Sources
 
-- [Claude connector directory: Google Drive](https://claude.com/connectors/google-drive)
-- [Google: Drive MCP reference](https://developers.google.com/workspace/drive/api/reference/mcp)
-- [Google: search_files tool reference](https://developers.google.com/workspace/drive/api/reference/mcp/tools_list/search_files)
-- [Google: create_file tool reference](https://developers.google.com/workspace/drive/api/reference/mcp/tools_list/create_file)
-- [Google Drive API: Share files, folders, and drives (permission inheritance)](https://developers.google.com/workspace/drive/api/guides/manage-sharing)
-- Tool descriptions for `search_files`, `get_file_metadata`, `read_file_content`, `list_recent_files` and `create_file` as shown in a live Claude session on 2026-10-20.
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

@@ -24,7 +24,7 @@ Claude's directory lists 11 Pendo tools. Pendo's current tool article documents 
 
 ## Matching records to the CRM account
 
-Pendo has visitors and accounts as first-class records. The install script passes a `visitorId` "and optionally an `accountId`." If the install never passes an Account ID, Pendo has no accounts to match.
+Pendo has visitors and accounts as first-class records. The Pendo snippet passes a `visitorId` "and optionally an `accountId`." If the snippet never passes an Account ID, Pendo has no accounts to match.
 
 1. **Pendo Account ID equals the CRM id.** Check a few known accounts. If Pendo's HubSpot or Salesforce integration is on, reuse its join key: the HubSpot integration matches "The Pendo Account ID" or "Any field in your account metadata that matches with a HubSpot **Company** property," and values "must match one-to-one."
 2. **Account metadata field holding the CRM id** (customer-defined; find it with `accountMetadataSchema` and confirm in setup).
@@ -44,7 +44,7 @@ Record one of these in the status column:
 - `connected (mapped; accounts via Pendo Account ID)`
 - `connected (mapped; accounts via account metadata <field>)`
 - `connected (mapped; Core Events not configured, default feature catalog)`
-- `connected (no Account IDs in install; usage_unavailable)`
+- `connected (no Account IDs in snippet; usage_unavailable)`
 - `connected (failing: <reason>)`, for example read-only tools not enabled.
 
 ## Field map
@@ -63,7 +63,7 @@ Record one of these in the status column:
 | `usage.power_user_ratio` | `entityUsage` per Core Event grouped by visitor, this `Account ID`, last 30 days | Visitors with 3 or more distinct Core Events divided by MAU. | none (omit) |
 | `usage.seat_utilization` | `active_users_30d` from above; seats from `~~billing` or `~~crm` | `active_users_30d / contract.seats_purchased`, not capped. If seats are 0 or unknown, set null. | `seats_purchased_unknown` |
 | `usage.seat_utilization_90d_ago` | `appUsage` by visitor, this `Account ID`, the 30 days ending 90 days ago | Active visitors in days 91 to 120 ago divided by seats then (current seats if billing has no history). | `utilization_history_missing` |
-| `usage.utilization_drift_90d` | Computed from the two `appUsage` results above | `seat_utilization` minus `seat_utilization_90d_ago`. Set 0 if the install started passing Account IDs less than 120 days ago. | `utilization_history_missing` |
+| `usage.utilization_drift_90d` | Computed from the two `appUsage` results above | `seat_utilization` minus `seat_utilization_90d_ago`. Set 0 if the snippet started passing Account IDs less than 120 days ago. | `utilization_history_missing` |
 | `usage.fading_features[].feature_key` | `aggregateEntityUsage` over tagged Features, this `Account ID`, days 31 to 90 ago and last 30 days | Features with events in days 31 to 90 and none in the last 30. | none (omit) |
 | `usage.fading_features[].last_used_days_ago` | `entityUsageTimeSeries`, daily, that Feature, this `Account ID` | Today minus the last day with events. | none (omit) |
 | `usage.fading_features[].last_user_email_hash` | `entityUsage` grouped by visitor; the Visitor ID or visitor email field (customer-defined) | Hash the email of the most recent visitor. Null when no email is available. | none (null) |
@@ -113,19 +113,5 @@ Record one of these in the status column:
 
 ## Sources
 
-- Claude connector listing: https://claude.com/marketplace/connectors/pendo
-- Pendo MCP tools for AI agents: https://support.pendo.io/hc/en-us/articles/42476316360731-Pendo-MCP-tools-for-AI-agents
-- Pendo MCP setup (linked from the Claude listing): https://support.pendo.io/hc/en-us/articles/41102236924955
-- Pendo MCP server overview: https://support.pendo.io/hc/en-us/articles/51020341547419/
-- Product Engagement Score (PES): https://support.pendo.io/hc/en-us/articles/360054782691
-- Choose IDs and metadata: https://support.pendo.io/hc/en-us/articles/21326198721563
-- Events overview: https://support.pendo.io/hc/en-us/articles/23335876011803
-- Track Events: https://support.pendo.io/hc/en-us/articles/360032294151
-- Web SDK Track Events: https://web-sdk.pendo.io/events/track-events
-- Time on page and app calculations: https://support.pendo.io/hc/en-us/articles/360032203171
-- Pendo data processing and visibility: https://support.pendo.io/hc/en-us/articles/10508118459035
-- Subscription data retention: https://support.pendo.io/hc/en-us/articles/360051268732
-- Two-way HubSpot integration: https://support.pendo.io/hc/en-us/articles/19464314721435
-- Troubleshoot the Salesforce integration: https://support.pendo.io/hc/en-us/articles/360037654352
-- Gong's listing of the Pendo MCP server (used only to confirm the older tool names existed): https://collective.gong.io/integrations/pendo-mcp-server.md
-- Scalekit's Pendo connector page (third-party; source of the `appUsage` row limits): https://www.scalekit.com/connectors/pendomcp
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

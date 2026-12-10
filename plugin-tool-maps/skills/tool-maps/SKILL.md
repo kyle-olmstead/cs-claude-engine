@@ -35,7 +35,7 @@ One file per tool in `${CLAUDE_PLUGIN_ROOT}/skills/tool-maps/references/`:
 | `~~data warehouse` | Databricks | `databricks.md` |
 | `~~billing` | Stripe | `stripe.md` |
 | `~~billing` | Chargebee | `chargebee.md` |
-| `~~enrichment` | Apollo.io | `apollo.md` |
+| `~~enrichment` | Apollo | `apollo.md` |
 | `~~enrichment` | ZoomInfo | `zoominfo.md` |
 | `~~chat` | Slack | `slack.md` |
 | `~~email` | Gmail | `gmail.md` |
@@ -61,5 +61,5 @@ path. Both are in the `cs-engine` plugin, under its `customer-360` skill's `refe
 - `field-sources.md`: the generic rule for every Customer 360 field.
 - `playbook-protocol.md`: how an action is written, validated and approved.
 
-If `cs-engine` is not installed, say so: the maps describe how to fill a document that only
+If this session does not have `cs-engine`, say so: the maps describe how to fill a document that only
 `cs-engine` builds.

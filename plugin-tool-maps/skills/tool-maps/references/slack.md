@@ -6,7 +6,7 @@ Slack supplies the vendor-side account team from the members of the account's cu
 
 ## What the connector exposes
 
-The tool names below were seen in a live Claude session with the connector installed. Claude's directory lists 11 of them, made by Slack, at `https://mcp.slack.com/mcp`. Slack's MCP page documents more. This map relies on these.
+The tool names below were seen in a live Claude session with the connector connected. Claude's directory lists 11 of them, made by Slack. Slack's MCP page documents more. This map relies on these.
 
 - `slack_search_channels`: channels by name or description. Inputs: `keywords`, `natural_language_query`, `channel_types` (`public_channel`, `private_channel`), `include_archived`, `limit` (max 20), `cursor`. Returns channel names, IDs, topics, purposes and archive status. Whether it returns sharing fields such as `is_ext_shared` is (unconfirmed).
 - `slack_list_channel_members`: members of a channel by `channel_id`. `response_format` `detailed` returns full profiles, `concise` returns username and display name, `ids_only` returns IDs. Up to 30 per page with `cursor`. Deleted users and bots are filtered out by default.
@@ -107,13 +107,5 @@ Record one of these in the stack profile's status column:
 
 ## Sources
 
-- [Claude connector directory: Slack](https://claude.com/connectors/slack)
-- [Slack: MCP server overview](https://docs.slack.dev/ai/slack-mcp-server/)
-- [Slack: MCP server tools, scopes and rate limits (Markdown version)](https://docs.slack.dev/ai/slack-mcp-server.md)
-- [Slack: Conversation object](https://docs.slack.dev/reference/objects/conversation-object/)
-- [Slack: conversations.info](https://docs.slack.dev/reference/methods/conversations.info/)
-- [Slack: Slack Connect for developers (shared channels and external users)](https://docs.slack.dev/apis/slack-connect/)
-- [Slack: User object](https://docs.slack.dev/reference/objects/user-object/)
-- [Slack Help: Create guidelines for channel names](https://slack.com/help/articles/217626408-Create-guidelines-for-channel-names)
-- [Salesforce Trailhead: Slack channel strategy, create channels with purpose](https://trailhead.salesforce.com/content/learn/modules/slack-channel-strategy-basics/create-channels-with-purpose)
-- Tool descriptions for `slack_search_channels`, `slack_list_channel_members`, `slack_read_user_profile`, `slack_search_users`, `slack_send_message` and `slack_send_message_draft` as shown in a live Claude session on 2026-10-20.
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

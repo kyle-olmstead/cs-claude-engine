@@ -107,13 +107,5 @@ CSAT (HubSpot's CSAT rating runs 0 to 2):
 
 ## Sources
 
-- [Integrate with the remote HubSpot MCP server](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server)
-- [HubSpot connector in Claude's directory](https://claude.com/connectors/hubspot)
-- [Tickets API guide](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/tickets/guide)
-- [Ticket object definition (object type and association type IDs)](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/tickets/object-definition)
-- [CRM search API](https://developers.hubspot.com/docs/api/crm/search)
-- [Pipelines API guide](https://developers.hubspot.com/docs/api-reference/latest/crm/pipelines/guide)
-- [HubSpot's default ticket properties](https://knowledge.hubspot.com/properties/hubspots-default-ticket-properties)
-- [Feedback submissions API guide](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/feedback-submissions/guide)
-- [Survey response properties](https://knowledge.hubspot.com/customer-feedback/survey-response-properties)
-- [Create and send customer satisfaction surveys](https://knowledge.hubspot.com/customer-feedback/create-and-send-customer-satisfaction-surveys)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

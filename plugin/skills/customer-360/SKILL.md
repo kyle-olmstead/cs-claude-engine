@@ -41,8 +41,8 @@ records when the connector only exposes records, the fallback source, and the fl
 nothing is available.
 
 When the stack profile maps a category to a tool that has its own map in the
-companion plugin `cs-engine-tool-maps` (for example Intercom, Amplitude or Stripe) and that plugin
-is installed, load its `tool-maps` skill and read that map for the block: it names the connector tools to call,
+companion plugin `cs-engine-tool-maps` (for example Intercom, Amplitude or Stripe) and this session
+has that plugin, load its `tool-maps` skill and read that map for the block: it names the connector tools to call,
 how to match the tool's records to this account, the exact vendor fields, and the vocabulary
 translations. The tool map wins over the generic rule where they differ. Without the companion plugin, use the generic rule. Work block by block:
 

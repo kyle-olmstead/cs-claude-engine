@@ -2,8 +2,8 @@
 
 > This copy ships with the script-free edition of the plugin. Paths under `src/` (other than
 > `src/schemas/`), `dbt/`, `scripts/` and `tests/`, and any command that runs them, belong to the
-> full repository at https://github.com/kyle-olmstead/cs-claude-engine. In Claude, ask for a playbook by name and the
-> matching skill runs it.
+> full repository, which this plugin's README links to. In Claude, ask for a playbook by name and
+> the matching skill runs it.
 
 > **In plain English.** A playbook is "when X happens, do Y." This is the list of X's the engine watches for (an account turning red, a champion leaving, a renewal approaching, onboarding stalling, a customer outgrowing their plan, a business review coming due) and the Y it does for each: what it produces, who owns the outcome, how fast, and how we know it's finished. The registry table is the whole story; the sections below are the detail.
 

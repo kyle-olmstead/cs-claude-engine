@@ -153,24 +153,10 @@ Gainsight's docs name Risk, Lifecycle and Expansion as example CTA types.
 - **Scores lag.** The scorecard snapshot runs at 11:30 PM UTC by default. A score changed today may not show until tomorrow. The Account Scorecard History object holds past platform scores; they are not the engine's own history and do not fill `health.score_30d_ago`.
 - **Timeline attendee fields are unreliable through MCP.** A Gainsight community post (unofficial, unconfirmed) reports HTTP 500 errors on Internal and External Attendees and says Contact records could not be queried through `run_query`. So stakeholder engagement dates come from the CRM first; Gainsight fills only the company-level CSM touch.
 - **No delete, no company field updates.** Gainsight's MCP does not support deleting records or updating Company fields, so even an approved write cannot change ARR, Stage or the score.
-- **Claude setup.** The directory connector (made by Gainsight, added June 2026) signs in with the user's own Gainsight credentials through OAuth. A self-built custom connector needs a Gainsight OAuth app with both Claude callback URLs, and custom connectors show only on Team and Enterprise Claude plans.
+- **Claude setup.** The directory connector (made by Gainsight, added June 2026) signs in with the user's own Gainsight sign-in through OAuth. A self-built custom connector needs a Gainsight OAuth app with both Claude callback URLs, and custom connectors show only on Team and Enterprise Claude plans.
 - **Staircase AI.** The separate Gainsight (Staircase AI) connector is not mapped. Its sentiment and risk summaries are not engine inputs, and Ask Staircase is not in the CS connector's listing.
 
 ## Sources
 
-- Gainsight (CS) connector in Claude's directory: https://claude.com/connectors/gainsight-cs
-- Gainsight AI tools overview (tool behavior): https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/About/Overview_of_AI_Tools
-- Gainsight CS MCP FAQ (permissions, writes, licenses): https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/FAQ/Gainsight_CS_MCP_FAQ
-- Gainsight CS MCP server integration (setup, limits): https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/Admin_Guide/Gainsight_CS_MCP_Server_Integration
-- Company object: https://support.gainsight.com/gainsight_nxt/02Data_Management/Objects/Gainsight_Company_Object
-- Standard objects (Company Person, Person, Company Teams): https://support.gainsight.com/gainsight_nxt/Gainsight_Object_Glossary/CS_Object_Glossary/Gainsight_Standard_Objects
-- Cockpit objects (Call To Action fields): https://support.gainsight.com/gainsight_nxt/Gainsight_Object_Glossary/CS_Object_Glossary/Cockpit_Objects
-- CTA API (field API names, limits): https://support.gainsight.com/gainsight_nxt/API_and_Developer_Docs/Cockpit_API/Call_To_Action_(CTA)_API_Documentation
-- Timeline objects: https://support.gainsight.com/gainsight_nxt/Gainsight_Object_Glossary/CS_Object_Glossary/Timeline_Objects
-- Logging Timeline activities: https://support.gainsight.com/gainsight_nxt/Timeline/02User_Guides/Log_Activities_to_Timeline
-- Success Plan objects: https://support.gainsight.com/gainsight_nxt/Gainsight_Object_Glossary/CS_Object_Glossary/Success_Plan_Objects
-- Scorecard schemes: https://support.gainsight.com/gainsight_nxt/05Scorecards/02Admin_Guides/Configure_Scorecard_Schemes
-- Scorecard FAQs (snapshots, history object): https://support.gainsight.com/gainsight_nxt/05Scorecards/FAQs/Scorecard_FAQs
-- Salesforce Connector (Salesforce Account ID): https://support.gainsight.com/gainsight_nxt/Connectors/CRM_Integrations/Salesforce_Connector
-- HubSpot Connector (HubSpot account id field): https://support.gainsight.com/gainsight_nxt/Connectors/CRM_Integrations/HubSpot_Connector
-- Community post on Timeline fields through MCP (unofficial): https://communities.gainsight.com/ideas/make-timeline-fields-available-in-mcp-and-in-line-editing-30868
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

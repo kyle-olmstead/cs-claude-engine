@@ -113,13 +113,5 @@ Record one of these in the status column:
 
 ## Sources
 
-- Claude connector listing: https://claude.com/marketplace/connectors/mixpanel
-- Mixpanel MCP Server: https://docs.mixpanel.com/docs/mcp and https://docs.mixpanel.com/docs/features/mcp
-- Group Analytics: https://docs.mixpanel.com/docs/data-structure/group-analytics
-- Group Analytics implementation guide: https://docs.mixpanel.com/docs/data-structure/group-analytics/group-analytics-implementation
-- Sessions: https://docs.mixpanel.com/docs/features/sessions
-- Insights: https://docs.mixpanel.com/docs/reports/insights
-- User profiles: https://docs.mixpanel.com/docs/data-structure/user-profiles
-- Data retention (GDPR compliance page): https://docs.mixpanel.com/docs/privacy/gdpr-compliance
-- Query API overview: https://docs.mixpanel.com/reference/query-api
-- Third-party listing of the older tool names (used only to confirm `Get-Event-Details` and `Get-Property-Names` existed): https://policylayer.com/tools/mixpanel
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

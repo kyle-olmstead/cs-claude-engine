@@ -217,7 +217,7 @@ GRANT SELECT ON TABLE {database}.{schema}.mart_retention_nrr_grr TO ROLE cs_engi
 GRANT ROLE cs_engine_reader TO USER {user};
 ```
 
-4. Create the OAuth security integration from Snowflake's MCP guide: Snowflake OAuth, `OAUTH_CLIENT_TYPE = 'PUBLIC'` for Claude, redirect URI `https://claude.ai/api/mcp/auth_callback`, `OAUTH_USE_SECONDARY_ROLES = NONE`, and roles limited to `cs_engine_reader`. Then connect the Claude connector to `https://<account_url>/api/v2/databases/{database}/schemas/{schema}/mcp-servers/cs_engine_mcp`.
+4. Create the OAuth security integration from Snowflake's MCP guide: Snowflake OAuth, `OAUTH_CLIENT_TYPE = 'PUBLIC'` for Claude, the redirect URI Claude shows when the connector is added, `OAUTH_USE_SECONDARY_ROLES = NONE`, and roles limited to `cs_engine_reader`. Then connect the Claude connector to `/api/v2/databases/{database}/schemas/{schema}/mcp-servers/cs_engine_mcp` on the `<account_url>` host.
 
 If a `CREATE SEMANTIC VIEW` statement fails on a metric, drop that metric and rerun: the engine's questions do not depend on the metrics.
 
@@ -359,16 +359,5 @@ The schema's `benchmarks` object takes free keys, so it has no paths for the tab
 
 ## Sources
 
-- Claude connector listing: https://claude.com/marketplace/connectors/snowflake
-- Snowflake-managed MCP server: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp
-- CREATE MCP SERVER: https://docs.snowflake.com/en/sql-reference/sql/create-mcp-server
-- CREATE SEMANTIC VIEW: https://docs.snowflake.com/en/sql-reference/sql/create-semantic-view
-- Semantic view validation rules: https://docs.snowflake.com/en/user-guide/views-semantic/validation-rules
-- YAML specification for semantic views (legacy custom instructions note): https://docs.snowflake.com/en/user-guide/views-semantic/semantic-view-yaml-spec
-- Cortex Analyst (semantic views recommended): https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
-- Cortex Agents (cost, access): https://docs.snowflake.com/user-guide/snowflake-cortex/cortex-agents
-- CREATE AGENT: https://docs.snowflake.com/en/sql-reference/sql/create-agent
-- Cortex Agents REST API (`tool_resources`, `execution_environment`): https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-rest-api
-- Cortex Agents run (response events, `result_set`): https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-run
-- Configure and interact with agents (Snowsight Tools tab): https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-manage
-- Build agents (privileges on semantic views): https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-intelligence/build-agents
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

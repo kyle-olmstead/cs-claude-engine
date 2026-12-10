@@ -12,9 +12,8 @@ Two things hold everywhere in this document:
   `health_scored_manually` to `data_quality_flags` on any document you score.
 
 Some reference files mention paths under `src/`, `dbt/`, `scripts/` or `tests/` other than
-`src/schemas/`. Those belong to the full repository at
-https://github.com/kyle-olmstead/cs-claude-engine and are not part of this plugin. Wherever one
-is named as the way to compute something, use this document instead.
+`src/schemas/`. Those belong to the full repository, which this plugin's README links to, and
+are not part of this plugin. Wherever one is named as the way to compute something, use this document instead.
 
 ## 1. Checking a Customer 360 document
 

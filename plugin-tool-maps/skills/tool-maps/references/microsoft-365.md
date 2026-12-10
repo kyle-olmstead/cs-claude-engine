@@ -6,7 +6,7 @@ One connector covers four categories. Outlook mail supplies relationship recency
 
 ## What the connector exposes
 
-Claude's directory lists seven tools for this connector, published by Anthropic at `https://microsoft365.mcp.claude.com/mcp`. Anthropic's security guide lists the same seven as read-only, each with its Microsoft Graph permission. The names were not seen in a live session for this map.
+Claude's directory lists seven tools for this connector, published by Anthropic. Anthropic's security guide lists the same seven as read-only, each with its Microsoft Graph permission. The names were not seen in a live session for this map.
 
 - `outlook_email_search`: searches email with sender and date filters (`Mail.Read`). Exact parameters are (unconfirmed).
 - `outlook_calendar_search`: searches calendar events (`Calendars.Read`). Exact parameters are (unconfirmed).
@@ -163,14 +163,5 @@ Teams chat fills no field. Calendar does not set `last_engagement_direction`; a 
 
 ## Sources
 
-- [Claude connector directory: Microsoft 365](https://claude.com/connectors/microsoft-365)
-- [Claude docs: Microsoft 365 connector](https://claude.com/docs/connectors/microsoft/365)
-- [Claude Help Center: Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)
-- [Office 365 for IT Pros: Using the Microsoft 365 Connector for Claude](https://office365itpros.com/2026/04/08/microsoft-365-connector-for-claude/)
-- [Microsoft Graph: message resource](https://learn.microsoft.com/en-us/graph/api/resources/message?view=graph-rest-1.0)
-- [Microsoft Graph: event resource](https://learn.microsoft.com/en-us/graph/api/resources/event?view=graph-rest-1.0)
-- [Microsoft Graph: attendee resource](https://learn.microsoft.com/en-us/graph/api/resources/attendee?view=graph-rest-1.0)
-- [Microsoft Graph: emailAddress resource](https://learn.microsoft.com/en-us/graph/api/resources/emailaddress?view=graph-rest-1.0)
-- [Microsoft Graph: responseStatus resource](https://learn.microsoft.com/en-us/graph/api/resources/responsestatus?view=graph-rest-1.0)
-- [Microsoft Graph: driveItem resource](https://learn.microsoft.com/en-us/graph/api/resources/driveitem?view=graph-rest-1.0)
-- [Microsoft Graph: chatMessage resource](https://learn.microsoft.com/en-us/graph/api/resources/chatmessage?view=graph-rest-1.0)
+The vendor pages this map was written from are listed in the copy of this map in the full
+repository, which this plugin's README links to.

@@ -1,6 +1,4 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cs-claude-engine.dev/schemas/customer_360.json",
   "title": "Customer360",
   "description": "The complete, per-account input document assembled daily from the warehouse. This is the only source of truth for a Claude call. Every field Claude may cite as evidence lives here. Dates are ISO-8601 (YYYY-MM-DD); timestamps are RFC 3339 UTC. Monetary values are in the reporting currency, annualized unless the field name says otherwise. Source-dependent metrics (usage, support, sentiment, lifecycle) are nullable: null means the connector for that block is absent or returned nothing, and the scorer leaves the component out rather than scoring it as 0 or 100.",
   "type": "object",
