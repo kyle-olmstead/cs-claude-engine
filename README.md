@@ -5,7 +5,7 @@
 **If you read nothing else:**
 - It connects to your CRM and the other tools your team already has, and tells you which customers are about to leave, which are ready to buy more, and what to do about each one, with the plan and the first email already drafted.
 - It works alongside a CS platform like Gainsight, or on its own if your team runs CS out of the CRM.
-- It never contacts a customer or changes a record without a person approving it.
+- It never contacts a customer without a person approving it. It doesn't change your CRM without your OK either, with one exception: if you run it on a server in live mode, it can update its own tracking fields (like risk tier) and create tasks on its own.
 - It's free and open source (it runs on a paid Claude plan), and a CSM can install it in about ten minutes. A sample account is included so you can watch it work before connecting anything.
 
 Built by Kyle Olmstead to show how I'd run a book of accounts. I'm looking for a full-time CSM role: [kyleolmstead.carrd.co](https://kyleolmstead.carrd.co/)
@@ -64,7 +64,7 @@ This engine does the checking: every day if you schedule it, or whenever you ask
 5. **Preps your business reviews.** A one-page executive narrative, a slide-by-slide script, an ROI table where every number shows its source, and the pre-read email.
 6. **Reports the numbers.** Net and gross revenue retention, logo vs. dollar churn, expansion pipeline, revenue per CSM, with the formulas written down so the numbers can be defended.
 
-**What it will never do:** email a customer · change a CRM record without your approval · state a number it can't trace to your data · propose a discount or a contract term.
+**What it will never do:** email a customer · change a CRM record without your approval (live mode on a server is the exception: it updates its own tracking fields and creates tasks) · state a number it can't trace to your data · propose a discount or a contract term.
 
 ---
 
@@ -155,7 +155,7 @@ The maps added on 2026-10-20 were written from each vendor's documentation and t
 
 Any custom connector your admin adds works the same way. Tools with no connector yet (Zendesk, Gong, Qualtrics, and most CS platforms other than Gainsight) are listed with three ways to bring their data in: [`CONNECTORS.md`](CONNECTORS.md).
 
-If you'll let the engine write back to the CRM (it asks first, every time), create four custom text fields on the account: `cse_risk_tier`, `expansion_candidate`, `onboarding_risk_tier`, `cse_last_playbook`. Skip this and it still works; it just reports instead of writing.
+If you'll let the engine write back to the CRM (in Claude it asks first, every time; in live mode on a server it fills these four fields on its own), create four custom text fields on the account: `cse_risk_tier`, `expansion_candidate`, `onboarding_risk_tier`, `cse_last_playbook`. Skip this and it still works; it just reports instead of writing.
 
 **One honest note on the health score.** It ships with sensible default weights, and they are a starting point, not a verdict. After one quarter, check: did red accounts actually churn more than green ones? If not, the weights need adjusting to your business. The engine includes the method (`docs/02_METRICS_TAXONOMY.md`, section B1); it takes an afternoon.
 
@@ -212,7 +212,7 @@ The CSM edits one sentence, sends it, and the next conversation starts from the 
 
 ## 10. Trust and control
 
-- **You approve everything customer-facing.** Emails are drafts. CRM changes are proposals. The engine has no way to send mail.
+- **You approve everything customer-facing.** Emails are drafts. CRM changes are proposals, except in live mode on a server, which is off by default: there the engine updates its own tracking fields and creates tasks without asking ([`docs/00_SERVER_QUICKSTART.md`](docs/00_SERVER_QUICKSTART.md)). The engine has no way to send mail.
 - **Every number has a source.** Each recommendation lists the exact data fields it relied on; claims without evidence are rejected automatically.
 - **It knows what it doesn't know.** Missing data becomes a flag and lower confidence, never a guess.
 - **Where your data goes.** The engine reads through connectors you already authorized in Claude. Claude processes that data under your plan's terms, the same as any other Claude conversation. Working files stay in your own folder. Nothing is sent to the author of this repository.
