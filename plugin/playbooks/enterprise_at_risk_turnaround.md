@@ -21,7 +21,7 @@ Any one of the following, evaluated daily against the Customer 360 (`src/orchest
 |---|---|---|---|
 | T1 | Health band is red | `health.band == "red"` | The composite says the account is already in trouble |
 | T2 | Health dropped ≥ 15 points in 30 days | `health.score_30d_ago − health.score ≥ 15` | Velocity of decline predicts churn better than level |
-| T3 | Champion departed, no successor | `relationship.champion.status == "departed" AND replacement_identified == false` | 60%+ of enterprise churn in the reference data had a champion change in the prior two quarters |
+| T3 | Champion departed, no successor | `relationship.champion.status == "departed" AND replacement_identified == false` | With no one inside the customer owning the renewal, it can be decided by procurement with no one arguing for it |
 | T4 | P1 open > 5 days | `support.open_tickets[].priority == "P1" AND age_days > 5` | An aged P1 is an executive-visibility event on the customer side |
 | T5 | Renewal ≤ 120 days and health < 65 | `contract.days_to_renewal ≤ 120 AND health.score < 65` | Inside the renewal window with no margin |
 | T6 | Executive Champion Risk Index ≥ 60 | `sentiment.ecri ≥ 60` | Composite relationship fragility even without a formal departure |

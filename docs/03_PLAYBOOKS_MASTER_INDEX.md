@@ -112,7 +112,7 @@ AND contract.days_to_renewal > 120
 
 **Artifacts:**
 * `feature_audit.md`: unused high-lift features ranked by retention lift × fit, with the user persona that should adopt each, and the enablement asset to send.
-* `comm_enablement_nudge.md`: one email or in-app message per top-2 feature (approval required for email; in-app nudges are auto-queued to the digital platform with `requires_human_approval=false` only for the digital segment).
+* `comm_enablement_nudge.md`: one email or in-app message per top-2 feature (approval required for both; in-app nudges are `digital_nudge` actions that a person approves in a daily batch before they are loaded into the digital platform).
 * CRM: task "Enablement session: <feature>".
 
 **Owner / SLA:** CSM (enterprise/MM) or digital programs (SMB/digital); 10 business days.
