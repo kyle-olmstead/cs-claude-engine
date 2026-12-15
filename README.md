@@ -6,7 +6,9 @@
 - It connects to your CRM and the other tools your team already has, and tells you which customers are about to leave, which are ready to buy more, and what to do about each one, with the plan and the first email already drafted.
 - It works alongside a CS platform like Gainsight, or on its own if your team runs CS out of the CRM.
 - It never contacts a customer or changes a record without a person approving it.
-- It's free, open source, and a CSM can install it in about ten minutes. A sample account is included so you can watch it work before connecting anything.
+- It's free and open source (it runs on a paid Claude plan), and a CSM can install it in about ten minutes. A sample account is included so you can watch it work before connecting anything.
+
+Built by Kyle Olmstead to show how I'd run a book of accounts. I'm looking for a full-time CSM role: [kyleolmstead.carrd.co](https://kyleolmstead.carrd.co/)
 
 ---
 

@@ -62,7 +62,7 @@ Sizing rules:
 
 6. Rank plays by `indicative_arr × probability_band_weight` (likely 0.6, possible 0.35, speculative 0.15) and by timing (`now`, `next_quarter`, `at_renewal`, `later`). Cap at four plays.
 
-7. Decide the motion by segment. Digital/SMB → in-product upgrade prompt + one automated email; qualified handoff to sales only if indicative ARR ≥ the segment's sales-assist threshold in the catalog. Mid-market/enterprise → CSM-led discovery conversation with the sponsor, then AE handoff with a `sales_handoff` record.
+7. Decide the motion by segment. Digital/SMB → in-product upgrade prompt + one email, both drafts for a person to approve; qualified handoff to sales only if indicative ARR ≥ the segment's sales-assist threshold in the catalog. Mid-market/enterprise → CSM-led discovery conversation with the sponsor, then AE handoff with a `sales_handoff` record.
 
 8. Draft the sponsor communication for the top play only: reference the specific usage or outcome evidence in the customer's terms, propose a short conversation, one ask. No prices.
 

@@ -68,7 +68,7 @@ CRM_WRITE_ALLOWLIST = {
     ("opportunity", "cse_scenario"), ("contact", "cse_persona"), ("contact", "cse_champion_status"),
     ("task", "title"), ("task", "due_date"), ("task", "body"),
 } | ALWAYS_APPROVAL_FIELDS
-ALWAYS_APPROVAL_ACTION_TYPES = {"sales_handoff", "opportunity_suggestion", "support_escalation"}
+ALWAYS_APPROVAL_ACTION_TYPES = {"sales_handoff", "opportunity_suggestion", "support_escalation", "digital_nudge"}
 
 
 # --------------------------------------------------------------------------------------
